@@ -1,0 +1,57 @@
+{
+  "name": "guitar-tuner",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "expo": "~58.0.16",
+    "expo-dev-client": "~58.0.14",
+    "expo-device": "~58.0.5",
+    "expo-haptics": "~58.0.7",
+    "expo-keep-awake": "~58.0.3",
+    "expo-status-bar": "~58.0.3",
+    "expo-system-ui": "~58.0.6",
+    "pitchy": "^4.1.0",
+    "react": "19.3.0",
+    "react-native": "0.88.0",
+    "react-native-audio-api": "^0.13.6",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.10.1",
+    "react-native-worklets": "0.13.0",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/react": "~19.3.0",
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~58.0.4",
+    "jest": "^30.5.2",
+    "jest-expo": "^58.0.11",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start --dev-client",
+    "ios": "expo run:ios",
+    "android": "expo run:android",
+    "ios:device": "expo run:ios --device",
+    "android:device": "expo run:android --device",
+    "prebuild": "expo prebuild --clean",
+    "test": "jest --no-watchman",
+    "typecheck": "tsc --noEmit",
+    "lint": "expo lint",
+    "e2e:build:ios": "EXPO_PUBLIC_E2E=1 expo run:ios --configuration Release --no-bundler",
+    "e2e": "maestro test .maestro"
+  },
+  "private": true,
+  "jest": {
+    "preset": "jest-expo",
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/ios/",
+      "/android/"
+    ],
+    "transformIgnorePatterns": [
+      "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|react-native-svg|pitchy|fft\\.js)"
+    ]
+  }
+}

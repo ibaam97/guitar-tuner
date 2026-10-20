@@ -1,0 +1,42 @@
+appId: com.ibrahimayodeji.guitartuner
+name: A4 reference shifts readings and persists across launches
+---
+- runFlow: subflows/launch-granted.yaml
+- assertVisible:
+    id: a4-value
+    text: A4 440 Hz
+- runFlow:
+    file: subflows/feed.yaml
+    env:
+      FREQ: "110"
+- extendedWaitUntil:
+    visible:
+      id: tuning-status
+      text: In tune
+    timeout: 20000
+
+- tapOn:
+    id: a4-increment
+- tapOn:
+    id: a4-increment
+- assertVisible:
+    id: a4-value
+    text: A4 442 Hz
+# 110 Hz against A2 @ A4=442 (110.5 Hz) is ~8 cents flat.
+- extendedWaitUntil:
+    visible:
+      id: note-cents
+      text: "−8 ¢"
+    timeout: 20000
+- assertVisible:
+    id: tuning-status
+    text: "Tune up ↑"
+
+# Settings persist across a cold start.
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: a4-value
+      text: A4 442 Hz
+    timeout: 20000

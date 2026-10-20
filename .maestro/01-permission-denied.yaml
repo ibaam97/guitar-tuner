@@ -1,0 +1,16 @@
+appId: com.ibrahimayodeji.guitartuner
+name: Denied mic permission shows recovery UI
+---
+- launchApp:
+    clearState: true
+    permissions:
+      microphone: deny
+- extendedWaitUntil:
+    visible:
+      id: permission-denied
+    timeout: 20000
+- assertVisible: "Microphone access is off"
+- assertVisible:
+    id: open-settings
+- assertNotVisible:
+    id: note-name

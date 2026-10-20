@@ -1,0 +1,44 @@
+appId: com.ibrahimayodeji.guitartuner
+name: Chromatic mode detects any note and hides strings
+---
+- runFlow: subflows/launch-granted.yaml
+- tapOn:
+    id: chromatic-toggle
+- assertVisible:
+    id: mode-label
+    text: Chromatic
+- assertNotVisible:
+    id: string-0
+- assertNotVisible:
+    id: preset-picker
+- assertVisible: "Play a note"
+
+# B2 is not an open string in standard tuning.
+- runFlow:
+    file: subflows/feed.yaml
+    env:
+      FREQ: "123.47"
+- extendedWaitUntil:
+    visible:
+      id: note-name
+      text: B
+    timeout: 20000
+- assertVisible:
+    id: tuning-status
+    text: In tune
+
+# C#4 — sharp names in chromatic mode.
+- runFlow:
+    file: subflows/feed.yaml
+    env:
+      FREQ: "277.18"
+- extendedWaitUntil:
+    visible:
+      id: note-name
+      text: C♯
+    timeout: 20000
+
+- tapOn:
+    id: chromatic-toggle
+- assertVisible:
+    id: string-0

@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Guitar Tuner",
+    "slug": "guitar-tuner",
+    "scheme": "guitartuner",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0E0F13",
+    "ios": {
+      "bundleIdentifier": "com.ibrahimayodeji.guitartuner",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "com.ibrahimayodeji.guitartuner",
+      "adaptiveIcon": {
+        "backgroundColor": "#0E0F13",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-dev-client",
+      [
+        "react-native-audio-api",
+        {
+          "iosMicrophonePermission": "Guitar Tuner uses the microphone to hear your guitar and detect its pitch. Audio is processed on-device and never recorded.",
+          "iosBackgroundMode": false,
+          "androidPermissions": ["android.permission.RECORD_AUDIO"],
+          "androidForegroundService": false
+        }
+      ]
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+appId: com.ibrahimayodeji.guitartuner
+name: Custom tuning creation, persistence, edit, duplicate and delete
+---
+- runFlow: subflows/launch-granted.yaml
+- tapOn:
+    id: tuning-library
+- tapOn:
+    id: custom-create
+- tapOn:
+    id: custom-name
+- inputText: "My Drop D"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: custom-note-0
+    direction: DOWN
+- tapOn:
+    id: custom-note-0
+- scrollUntilVisible:
+    element:
+      id: note-class-2
+    direction: DOWN
+- tapOn:
+    id: note-class-2
+- scrollUntilVisible:
+    element:
+      id: custom-save
+    direction: DOWN
+- tapOn:
+    id: custom-save
+- assertVisible:
+    id: mode-label
+    text: "My Drop D"
+- assertVisible: "String 6, D2"
+- runFlow:
+    file: subflows/feed.yaml
+    env:
+      FREQ: "73.416"
+- extendedWaitUntil:
+    visible:
+      id: tuning-status
+      text: In tune
+    timeout: 20000
+- tapOn:
+    id: string-0
+- assertVisible:
+    id: lock-status
+    text: "Locked to string 6.*"
+- launchApp:
+    stopApp: true
+- assertVisible:
+    id: mode-label
+    text: "My Drop D"
+- tapOn:
+    id: tuning-library
+- longPressOn:
+    id: library-custom-1
+- tapOn: "Edit / rename"
+- tapOn:
+    id: custom-name
+- eraseText
+- inputText: "Renamed tuning"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: custom-save
+    direction: DOWN
+- tapOn:
+    id: custom-save
+- assertVisible:
+    id: mode-label
+    text: "Renamed tuning"
+- tapOn:
+    id: tuning-library
+- tapOn:
+    id: duplicate-custom-1
+- scrollUntilVisible:
+    element:
+      id: custom-save
+    direction: DOWN
+- tapOn:
+    id: custom-save
+- assertVisible:
+    id: mode-label
+    text: "Renamed tuning copy"
+- tapOn:
+    id: tuning-library
+- longPressOn:
+    id: library-custom-2
+- tapOn: "Delete"
+- tapOn: "Delete"
+- tapOn:
+    id: tuning-close
+- assertVisible:
+    id: mode-label
+    text: Standard

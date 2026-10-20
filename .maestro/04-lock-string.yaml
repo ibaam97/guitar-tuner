@@ -1,0 +1,41 @@
+appId: com.ibrahimayodeji.guitartuner
+name: Locking a string overrides auto-select
+---
+- runFlow: subflows/launch-granted.yaml
+- runFlow:
+    file: subflows/feed.yaml
+    env:
+      FREQ: "110"
+- extendedWaitUntil:
+    visible:
+      id: note-name
+      text: A
+    timeout: 20000
+
+- tapOn:
+    id: string-0
+- assertVisible:
+    id: lock-status
+    text: "Locked to string 6 \\(E\\).*"
+- extendedWaitUntil:
+    visible:
+      id: note-name
+      text: E
+    timeout: 20000
+- assertVisible:
+    id: note-cents
+    text: "\\+500 ¢"
+- assertVisible:
+    id: tuning-status
+    text: "Tune down ↓"
+
+- tapOn:
+    id: string-0
+- assertVisible:
+    id: lock-status
+    text: "Auto.*"
+- extendedWaitUntil:
+    visible:
+      id: note-name
+      text: A
+    timeout: 20000

@@ -1,0 +1,27 @@
+appId: com.ibrahimayodeji.guitartuner
+name: Audio stops in background and resumes on return
+---
+- runFlow: subflows/launch-granted.yaml
+- runFlow:
+    file: subflows/feed.yaml
+    env:
+      FREQ: "196"
+- extendedWaitUntil:
+    visible:
+      id: note-name
+      text: G
+    timeout: 20000
+- pressKey: Home
+- launchApp:
+    stopApp: false
+# Reading was cleared on stop; stream restarts and detects again.
+- extendedWaitUntil:
+    visible:
+      id: listen-status
+      text: ".*Listening"
+    timeout: 20000
+- extendedWaitUntil:
+    visible:
+      id: note-name
+      text: G
+    timeout: 20000

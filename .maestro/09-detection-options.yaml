@@ -1,0 +1,74 @@
+appId: com.ibrahimayodeji.guitartuner
+name: Detection sensitivity and clarity apply and persist
+---
+- runFlow: subflows/launch-granted.yaml
+- tapOn:
+    id: detection-options
+- assertVisible:
+    id: clarity-value
+    text: "90%"
+- tapOn:
+    id: sensitivity-high
+- tapOn:
+    id: clarity-decrement
+- assertVisible:
+    id: clarity-value
+    text: "89%"
+- tapOn:
+    id: detection-done
+- assertVisible:
+    id: detection-options
+    text: ".*High mic / 89% clarity"
+- runFlow:
+    file: subflows/feed.yaml
+    env:
+      FREQ: "110"
+- extendedWaitUntil:
+    visible:
+      id: note-name
+      text: A
+    timeout: 20000
+- launchApp:
+    stopApp: true
+- assertVisible:
+    id: detection-options
+    text: ".*High mic / 89% clarity"
+- tapOn:
+    id: detection-options
+- tapOn:
+    id: detection-reset
+- assertVisible:
+    id: clarity-value
+    text: "90%"
+- repeat:
+    times: 10
+    commands:
+      - tapOn:
+          id: clarity-decrement
+- assertVisible:
+    id: clarity-value
+    text: "80%"
+- repeat:
+    times: 19
+    commands:
+      - tapOn:
+          id: clarity-increment
+- assertVisible:
+    id: clarity-value
+    text: "99%"
+- tapOn:
+    id: detection-reset
+- tapOn:
+    id: detection-done
+- assertVisible:
+    id: detection-options
+    text: ".*Normal mic / 90% clarity"
+- tapOn:
+    id: chromatic-toggle
+- tapOn:
+    id: detection-options
+- assertVisible:
+    id: clarity-value
+    text: "90%"
+- tapOn:
+    id: detection-done

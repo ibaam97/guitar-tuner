@@ -1,0 +1,72 @@
+appId: com.ibrahimayodeji.guitartuner
+name: Detects pitch, cents and in-tune state from a synthetic A2
+---
+- runFlow: subflows/launch-granted.yaml
+- assertVisible: "Play a string"
+
+- runFlow:
+    file: subflows/feed.yaml
+    env:
+      FREQ: "110"
+- extendedWaitUntil:
+    visible:
+      id: tuning-status
+      text: In tune
+    timeout: 20000
+- assertVisible:
+    id: note-name
+    text: A
+- assertVisible:
+    id: note-frequency
+    text: "110\\.0 Hz"
+- assertVisible:
+    id: note-cents
+    text: "0 ¢"
+
+# 107 Hz is ~48 cents flat of A2.
+- runFlow:
+    file: subflows/feed.yaml
+    env:
+      FREQ: "107"
+- extendedWaitUntil:
+    visible:
+      id: tuning-status
+      text: "Tune up ↑"
+    timeout: 20000
+- assertVisible:
+    id: note-cents
+    text: "−48 ¢"
+
+# 113 Hz is ~47 cents sharp of A2.
+- runFlow:
+    file: subflows/feed.yaml
+    env:
+      FREQ: "113"
+- extendedWaitUntil:
+    visible:
+      id: tuning-status
+      text: "Tune down ↓"
+    timeout: 20000
+- assertVisible:
+    id: note-cents
+    text: "\\+47 ¢"
+
+# Low E with a harmonic-rich spectrum must not be read as E3.
+- runFlow:
+    file: subflows/feed.yaml
+    env:
+      FREQ: "82.41"
+- extendedWaitUntil:
+    visible:
+      id: tuning-status
+      text: In tune
+    timeout: 20000
+- assertVisible:
+    id: note-octave
+    text: "2"
+
+- tapOn:
+    id: e2e-silence
+- extendedWaitUntil:
+    visible: "Play a string"
+    timeout: 20000

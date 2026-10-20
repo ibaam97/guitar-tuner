@@ -1,0 +1,11 @@
+appId: com.ibrahimayodeji.guitartuner
+---
+- launchApp:
+    clearState: true
+    permissions:
+      microphone: allow
+- extendedWaitUntil:
+    visible:
+      id: listen-status
+      text: ".*Listening"
+    timeout: 20000

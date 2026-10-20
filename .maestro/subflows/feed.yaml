@@ -1,0 +1,9 @@
+# Feeds ${FREQ} Hz from the synthetic source (E2E builds only).
+appId: com.ibrahimayodeji.guitartuner
+---
+- tapOn:
+    id: e2e-freq
+- eraseText: 10
+- inputText: ${FREQ}
+- tapOn:
+    id: e2e-apply

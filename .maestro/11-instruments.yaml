@@ -1,0 +1,65 @@
+appId: com.ibrahimayodeji.guitartuner
+name: Instrument presets, bass and re-entrant string matching
+---
+- runFlow: subflows/launch-granted.yaml
+- tapOn:
+    id: tuning-library
+- tapOn:
+    id: instrument-bass
+- scrollUntilVisible:
+    element:
+      id: library-bassFive
+    direction: DOWN
+- tapOn:
+    id: library-bassFive
+- assertVisible: "String 5, B0"
+- runFlow:
+    file: subflows/feed.yaml
+    env:
+      FREQ: "30.868"
+- extendedWaitUntil:
+    visible:
+      id: tuning-status
+      text: In tune
+    timeout: 20000
+- assertVisible:
+    id: note-octave
+    text: "0"
+- tapOn:
+    id: tuning-library
+- tapOn:
+    id: instrument-ukulele
+- scrollUntilVisible:
+    element:
+      id: library-ukuleleHighG
+    direction: DOWN
+- tapOn:
+    id: library-ukuleleHighG
+- assertVisible: "String 4, G4"
+- assertVisible: "String 3, C4"
+- runFlow:
+    file: subflows/feed.yaml
+    env:
+      FREQ: "261.626"
+- extendedWaitUntil:
+    visible:
+      id: note-name
+      text: C
+    timeout: 20000
+- tapOn:
+    id: string-1
+- assertVisible:
+    id: lock-status
+    text: "Locked to string 3.*"
+- tapOn:
+    id: tuning-library
+- tapOn:
+    id: instrument-guitar
+- scrollUntilVisible:
+    element:
+      id: library-eightStandard
+    direction: DOWN
+- tapOn:
+    id: library-eightStandard
+- assertVisible: "String 8, F♯1"
+- assertVisible: "String 1, E4"
