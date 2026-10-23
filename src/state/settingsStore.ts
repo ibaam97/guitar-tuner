@@ -7,6 +7,7 @@ import { DEFAULT_PITCH_OPTIONS } from '../dsp/pitch';
 import { type CustomTuning, duplicateName, nextCustomId, restoreCustomTunings, type TuningDraft, validateCustomTuning } from '../music/customTunings';
 import { A4_DEFAULT, clampA4 } from '../music/notes';
 import { type CustomTuningId, DEFAULT_TUNING_ID, findTuning, TUNINGS, type TuningId } from '../music/tunings';
+import { type AppearanceStyle, type ColorMode, isAppearanceStyle, isColorMode } from '../theme';
 
 type SaveTuningResult = { ok: true; id: CustomTuningId } | { ok: false; error: string };
 
@@ -17,6 +18,8 @@ export interface SettingsState {
   chromatic: boolean;
   micSensitivity: MicSensitivity;
   clarityThreshold: number;
+  appearanceStyle: AppearanceStyle;
+  colorMode: ColorMode;
   /** Locked physical string index or null for auto-select. Not persisted. */
   lockedString: number | null;
   setA4: (a4: number) => void;
@@ -24,6 +27,8 @@ export interface SettingsState {
   setChromatic: (chromatic: boolean) => void;
   setMicSensitivity: (sensitivity: MicSensitivity) => void;
   setClarityThreshold: (clarity: number) => void;
+  setAppearanceStyle: (style: AppearanceStyle) => void;
+  setColorMode: (mode: ColorMode) => void;
   resetDetectionSettings: () => void;
   toggleLock: (index: number) => void;
   clearLock: () => void;
@@ -41,6 +46,8 @@ export const useSettings = create<SettingsState>()(
       chromatic: false,
       micSensitivity: DEFAULT_MIC_SENSITIVITY,
       clarityThreshold: DEFAULT_PITCH_OPTIONS.clarityThreshold,
+      appearanceStyle: 'studio',
+      colorMode: 'system',
       lockedString: null,
       setA4: (a4) => set({ a4: clampA4(Math.round(a4)) }),
       setTuning: (id) => {
@@ -51,6 +58,8 @@ export const useSettings = create<SettingsState>()(
       setChromatic: (chromatic) => set({ chromatic, lockedString: null }),
       setMicSensitivity: (micSensitivity) => set({ micSensitivity }),
       setClarityThreshold: (clarityThreshold) => set({ clarityThreshold: clampClarity(clarityThreshold) }),
+      setAppearanceStyle: (appearanceStyle) => set({ appearanceStyle }),
+      setColorMode: (colorMode) => set({ colorMode }),
       resetDetectionSettings: () => set({
         micSensitivity: DEFAULT_MIC_SENSITIVITY,
         clarityThreshold: DEFAULT_PITCH_OPTIONS.clarityThreshold,
@@ -103,9 +112,17 @@ export const useSettings = create<SettingsState>()(
         chromatic: s.chromatic,
         micSensitivity: s.micSensitivity,
         clarityThreshold: s.clarityThreshold,
+        appearanceStyle: s.appearanceStyle,
+        colorMode: s.colorMode,
       }),
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<SettingsState>;
+        if (p.appearanceStyle !== undefined && !isAppearanceStyle(p.appearanceStyle)) {
+          console.warn('The saved appearance style was invalid. The default style has been restored.');
+        }
+        if (p.colorMode !== undefined && !isColorMode(p.colorMode)) {
+          console.warn('The saved color mode was invalid. The default color mode has been restored.');
+        }
         const customTunings = restoreCustomTunings(p.customTunings, TUNINGS);
         const tuning = typeof p.tuningId === 'string' ? findTuning(p.tuningId, customTunings) : undefined;
         if (p.tuningId && !tuning) console.warn('The saved tuning was unavailable. Standard tuning has been selected.');
@@ -114,6 +131,8 @@ export const useSettings = create<SettingsState>()(
           a4: clampA4(p.a4 ?? current.a4),
           tuningId: tuning?.id ?? DEFAULT_TUNING_ID,
           customTunings,
+          appearanceStyle: isAppearanceStyle(p.appearanceStyle) ? p.appearanceStyle : current.appearanceStyle,
+          colorMode: isColorMode(p.colorMode) ? p.colorMode : current.colorMode,
           chromatic: typeof p.chromatic === 'boolean' ? p.chromatic : current.chromatic,
           micSensitivity: isMicSensitivity(p.micSensitivity) ? p.micSensitivity : DEFAULT_MIC_SENSITIVITY,
           clarityThreshold: clampClarity(

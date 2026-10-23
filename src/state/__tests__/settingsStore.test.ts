@@ -171,3 +171,43 @@ it('recovers from a missing saved custom selection and logs the fallback without
   expect(warn).toHaveBeenCalledWith(expect.stringContaining('saved tuning was unavailable'));
   warn.mockRestore();
 });
+
+it('persists independent appearance choices without changing tuning, lock or detection', async () => {
+  const store = useSettings.getState();
+  const result = store.duplicateTuning('bassFive');
+  if (!result.ok) throw new Error(result.error);
+  store.toggleLock(2);
+  store.setMicSensitivity('high');
+  store.setA4(442);
+  store.setAppearanceStyle('paper');
+  store.setColorMode('dark');
+  expect(useSettings.getState()).toMatchObject({
+    appearanceStyle: 'paper', colorMode: 'dark', tuningId: result.id, lockedString: 2,
+    a4: 442, micSensitivity: 'high', clarityThreshold: 0.9,
+  });
+  const saved = await AsyncStorage.getItem(STORAGE_KEY);
+  useSettings.setState(defaults, true);
+  await AsyncStorage.setItem(STORAGE_KEY, saved!);
+  await useSettings.persist.rehydrate();
+  expect(useSettings.getState()).toMatchObject({
+    appearanceStyle: 'paper', colorMode: 'dark', tuningId: result.id, a4: 442, micSensitivity: 'high',
+  });
+});
+
+it('restores pre-appearance settings with defaults and handles invalid saved choices explicitly', async () => {
+  await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 2, state: { tuningId: 'dropD', a4: 441 } }));
+  await useSettings.persist.rehydrate();
+  expect(useSettings.getState()).toMatchObject({
+    appearanceStyle: 'studio', colorMode: 'system', tuningId: 'dropD', a4: 441,
+  });
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+  await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify({
+    version: 2, state: { appearanceStyle: 'invalid', colorMode: 'invalid', tuningId: 'dropD', a4: 441 },
+  }));
+  await useSettings.persist.rehydrate();
+  expect(useSettings.getState()).toMatchObject({
+    appearanceStyle: 'studio', colorMode: 'system', tuningId: 'dropD', a4: 441,
+  });
+  expect(warn).toHaveBeenCalledTimes(2);
+  warn.mockRestore();
+});

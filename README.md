@@ -9,7 +9,9 @@ A guitar tuner for iOS and Android, built with React Native, TypeScript and Expo
 - Guitar, bass, ukulele, violin, viola, cello, mandolin and banjo presets, plus saved custom tunings
   with 4-8 targets. Auto-highlight, tap-to-lock and reference tones work with every string count.
   Chromatic mode works without preset targets.
-- Dark, portrait, one-handed (all controls in the bottom half). Screen stays awake while tuning.
+- Studio, Stage and Paper visual styles, each with Light, Dark or Follow System mode.
+  Portrait, thumb-friendly controls and a scrollable layout for smaller screens or larger text.
+  Screen stays awake while tuning.
 - Mic stream stops whenever the app leaves the foreground and restarts on return.
 
 ## Audio library choice
@@ -28,7 +30,7 @@ A guitar tuner for iOS and Android, built with React Native, TypeScript and Expo
 
 ```
 App.tsx                       Root: SafeArea + PermissionGate + TunerScreen
-app.json                      Expo config (bundle id, portrait, dark, audio-api plugin, no background audio)
+app.json                      Expo config (bundle id, portrait, automatic appearance, audio-api plugin, no background audio)
 src/
   audio/                      Platform audio (only place that touches native modules)
     AudioSource.ts            AudioSource interface, HOP_SIZE (1024), PREFERRED_SAMPLE_RATE (48 kHz)
@@ -36,7 +38,8 @@ src/
     SyntheticAudioSource.ts   Tone generator for E2E builds
     session.ts                iOS session: playAndRecord + measurement mode (no AGC)
     permissions.ts            check / request / open Settings
-    referenceTone.ts          Enveloped triangle-wave reference tone
+    referenceTone.ts          Enveloped triangle-wave single/sequence/chord playback
+    tuningPlayback.ts         Pure physical-order note and level-normalized chord schedule
   dsp/                        Pure, unit-tested
     PitchTracker.ts           Rolling window, acquisition/sustain gates, smoothing and silence hold
     RingBuffer.ts, rms.ts, pitch.ts (MPM + gates), smoothing.ts (median), signals.ts (test signals)
@@ -48,7 +51,8 @@ src/
     reading.ts                Combines the above into a display reading; in-tune haptic trigger
   hooks/useTuner.ts           Wires source → ring buffer → detect → smooth → UI; AppState, keep-awake, haptics
   state/settingsStore.ts      zustand + AsyncStorage (versioned custom tunings, selection, A4 and detection settings)
-  components/                 PermissionGate, NoteDisplay, CentsMeter, StringSelector, PresetPicker, Controls, TunerScreen
+  components/                 TunerScreen, TuningLibrary, TunerSettings, NoteDisplay, CentsMeter, StringSelector, Controls
+  theme.ts, hooks/useTheme.ts  Studio/Stage/Paper palettes, saved light/dark/system appearance
   e2e/E2EPanel.tsx            Test-only frequency controls (compiled in only with EXPO_PUBLIC_E2E=1)
 .maestro/                     Maestro E2E flows
 ```
@@ -66,7 +70,7 @@ dedicated `react-native-worklets` runtime — the `dsp/` and `music/` modules ar
 
 ### Detection options
 
-Tap **Detection options** at the bottom of the tuner (also available in chromatic mode).
+Tap **Settings → Detection options** (also available in chromatic mode).
 Changes apply to the live stream without restarting the microphone and persist across launches:
 
 - **Mic sensitivity:** Low (RMS 0.006), Normal (0.003, default), High (0.001). High detects softer strings
@@ -80,10 +84,49 @@ Changes apply to the live stream without restarting the microphone and persist a
 Changing either gate clears the old pitch history so a reading accepted under looser settings is not
 retained. The existing 4096-sample analysis window, median smoothing and silence hold are unchanged.
 
+### Appearance
+
+Tap **Settings → Appearance** to select:
+
+- **Studio:** calm teal, rounded controls and a clean digital note.
+- **Stage:** high-contrast amber accents, squared controls, a bold monospaced note and an animated analog needle.
+- **Paper:** warm neutrals and a serif note display.
+
+Every style supports **Light**, **Dark** and **System** (follows the device setting). The default is
+Studio with System mode. Choices apply immediately to the tuner, library, editor and permission
+screens, including status-bar contrast, and are saved locally without changing tuning or detection
+settings. The existing version-2 storage schema accepts these optional fields; older settings
+restore with appearance defaults. The green in-tune indicator remains distinct from Stage's amber accents.
+
+Tap the current-tuning card or **Library** to open **Tunings & instruments**. Presets are grouped in the
+library instead of crowding the tuner with a horizontal strip. The Instrument/Chromatic segmented
+control switches tuning mode. Tap the A4/mic/clarity summary or **Settings** for calibration, detection
+and appearance preferences. Library and Settings open sheets over the live tuner without remounting
+capture. The bottom controls stay reachable; compact screens and larger text can scroll rather than
+clip content, and string targets wrap when they cannot retain usable touch sizes.
+
+Interface icons use the Feather outline set from `@react-native-vector-icons/feather`, with
+`expo-font` loading the bundled font locally. Lock, playback, dropdown and microphone icons follow
+the active theme rather than using platform emoji. Controls retain their text labels for screen readers.
+
+### Hear a tuning
+
+Tap **Play tuning** beside Your strings/courses to hear each note in physical string/course order
+(0.8 seconds per target, one second apart), followed by all targets together for two seconds.
+This works with built-ins and custom tunings, including re-entrant ukulele/banjo order, and uses
+the current A4 reference. Chord gain is divided across the targets to avoid summing full-volume
+voices. These are synthesized triangle-wave reference tones, not instrument recordings.
+
+**Stop** cancels immediately. Changing tuning, A4 or chromatic mode, or leaving the
+foreground also cancels playback. Pitch detection is gated while sound plays and for a short
+echo-decay tail, then resumes automatically. Long-pressing an individual target still plays just
+that note and replaces any current sequence. Reference playback requires a physical iOS device;
+the simulator displays an explicit unsupported message rather than starting its unstable audio engine.
+
 ### Instruments and custom tunings
 
-Tap **Tunings** beside the preset strip. **My tunings** and **Built-in presets** are separate groups.
-Filter built-ins by instrument; the strip shows quick built-in choices for the selected instrument.
+Tap the current-tuning card or **Library**. **My tunings** and **Built-in presets** are separate groups.
+Filter built-ins by instrument to browse their presets.
 
 - Guitar: the original six presets plus Drop C, Drop C#, Drop B, Full-step down (D Standard), C# Standard, C Standard,
   Double Drop D, Open C, Open E, Open A, and 7-/8-string Standard.

@@ -1,7 +1,8 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 
+import { useThemedStyles } from '../hooks/useTheme';
 import type { TunerReading } from '../music/reading';
-import { colors, spacing } from '../theme';
+import { spacing, type Theme } from '../theme';
 
 interface Props {
   reading: TunerReading | null;
@@ -21,7 +22,8 @@ function statusText(reading: TunerReading | null, chromatic: boolean): string {
 }
 
 export function NoteDisplay({ reading, chromatic }: Props) {
-  const tint = !reading ? colors.textDim : reading.inTune ? colors.inTune : colors.text;
+  const { colors, style, styles } = useThemedStyles(createStyles);
+  const tint = !reading ? colors.textDim : colors.text;
   const status = statusText(reading, chromatic);
 
   return (
@@ -31,7 +33,7 @@ export function NoteDisplay({ reading, chromatic }: Props) {
           {reading ? reading.noteName : '–'}
         </Text>
         {reading ? (
-          <Text testID="note-octave" style={[styles.octave, { color: tint }]}>
+          <Text testID="note-octave" style={styles.octave}>
             {reading.octave}
           </Text>
         ) : null}
@@ -44,23 +46,36 @@ export function NoteDisplay({ reading, chromatic }: Props) {
           {reading ? formatCents(reading.cents) : '— ¢'}
         </Text>
       </View>
-      <Text
-        testID="tuning-status"
-        style={[styles.status, { color: reading?.inTune ? colors.inTune : colors.textDim }]}
-        accessibilityLiveRegion="polite"
-      >
-        {status}
-      </Text>
+      <View style={[styles.statusPill, reading?.inTune && style !== 'paper' && { backgroundColor: colors.selection }]}>
+        <Text
+          testID="tuning-status"
+          style={[styles.status, { color: reading?.inTune ? colors.inTune : colors.textDim }]}
+          accessibilityLiveRegion="polite"
+        >
+          {status}
+        </Text>
+      </View>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const noteFamily = (style: Theme['style']) => style === 'stage' ? Platform.OS === 'ios' ? 'Menlo' : 'monospace'
+  : style === 'paper' ? Platform.OS === 'ios' ? 'Georgia' : 'serif' : undefined;
+
+const createStyles = ({ colors, style }: Theme) => StyleSheet.create({
   container: { alignItems: 'center', gap: spacing.xs },
   noteRow: { flexDirection: 'row', alignItems: 'flex-end' },
-  note: { fontSize: 120, fontWeight: '700', lineHeight: 132, fontVariant: ['tabular-nums'] },
-  octave: { fontSize: 32, fontWeight: '600', marginBottom: 22, marginLeft: 2 },
-  metaRow: { flexDirection: 'row', gap: spacing.xl },
-  meta: { color: colors.textDim, fontSize: 18, fontVariant: ['tabular-nums'], minWidth: 90, textAlign: 'center' },
-  status: { fontSize: 20, fontWeight: '600', marginTop: spacing.sm },
+  note: {
+    fontSize: 116, fontWeight: style === 'paper' ? '400' : style === 'stage' ? '700' : '600',
+    lineHeight: 126, fontVariant: ['tabular-nums'], fontFamily: noteFamily(style),
+  },
+  // Tucked against the note's lower-right like a subscript, sharing its baseline.
+  octave: {
+    fontSize: 26, fontWeight: '400', color: colors.textDim, fontFamily: noteFamily(style),
+    marginBottom: 22, marginLeft: style === 'stage' ? 0 : -2,
+  },
+  metaRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing.md },
+  meta: { color: colors.textDim, fontSize: 14, fontVariant: ['tabular-nums'], minWidth: 74, textAlign: 'center' },
+  statusPill: { marginTop: spacing.sm, borderRadius: style === 'stage' ? 6 : 999, paddingVertical: 6, paddingHorizontal: spacing.md },
+  status: { fontSize: 13, fontWeight: '600', textAlign: 'center' },
 });

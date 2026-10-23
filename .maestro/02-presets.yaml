@@ -10,7 +10,13 @@ name: Tuning presets show the right six strings
 - assertVisible: "Play a string"
 
 - tapOn:
-    id: preset-dropD
+    id: tuning-library
+- scrollUntilVisible:
+    element:
+      id: library-dropD
+    direction: DOWN
+- tapOn:
+    id: library-dropD
 - assertVisible:
     id: mode-label
     text: Drop D
@@ -18,32 +24,46 @@ name: Tuning presets show the right six strings
 - assertVisible: "String 1, E4"
 
 - tapOn:
-    id: preset-dadgad
+    id: library-action
+- scrollUntilVisible:
+    element:
+      id: library-dadgad
+    direction: DOWN
+- tapOn:
+    id: library-dadgad
 - assertVisible: "String 6, D2"
 - assertVisible: "String 2, A3"
 - assertVisible: "String 1, D4"
 
-- swipe:
-    from:
-      id: preset-picker
-    direction: LEFT
-    duration: 1500
 - tapOn:
-    id: preset-openG
+    id: tuning-library
+- scrollUntilVisible:
+    element:
+      id: library-openG
+    direction: DOWN
+- tapOn:
+    id: library-openG
 - assertVisible: "String 5, G2"
 - assertVisible: "String 1, D4"
 
-- swipe:
-    from:
-      id: preset-picker
-    direction: LEFT
-    duration: 1500
 - tapOn:
-    id: preset-openD
+    id: tuning-library
+- scrollUntilVisible:
+    element:
+      id: library-openD
+    direction: DOWN
+- tapOn:
+    id: library-openD
 - assertVisible: "String 3, F♯3"
 
 - tapOn:
-    id: preset-halfStepDown
+    id: tuning-library
+- scrollUntilVisible:
+    element:
+      id: library-halfStepDown
+    direction: DOWN
+- tapOn:
+    id: library-halfStepDown
 - assertVisible:
     id: mode-label
     text: Half-step down

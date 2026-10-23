@@ -14,3 +14,4 @@ name: Denied mic permission shows recovery UI
     id: open-settings
 - assertNotVisible:
     id: note-name
+- takeScreenshot: permission-denied-icon

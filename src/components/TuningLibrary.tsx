@@ -11,14 +11,15 @@ import {
 } from '../music/customTunings';
 import { midiToFrequency, parseNote, SHARP_NAMES } from '../music/notes';
 import { type CustomTuningId, getTuning, INSTRUMENTS, type InstrumentId, instrumentName, TUNINGS, type TuningPreset } from '../music/tunings';
+import { useThemedStyles } from '../hooks/useTheme';
 import { useSettings } from '../state/settingsStore';
-import { colors, radius, spacing, TOUCH } from '../theme';
+import { spacing, type Theme, TOUCH } from '../theme';
 import { StepButton } from './Controls';
 
 type EditorDraft = TuningDraft & { id?: CustomTuningId };
 
-export const TuningLibrary = memo(function TuningLibrary() {
-  const [open, setOpen] = useState(false);
+export const TuningLibrary = memo(function TuningLibrary({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { colors, styles } = useThemedStyles(createStyles);
   const [draft, setDraft] = useState<EditorDraft | null>(null);
   const [noteIndex, setNoteIndex] = useState<number | null>(null);
   const [filter, setFilter] = useState<InstrumentId>('guitar');
@@ -63,7 +64,7 @@ export const TuningLibrary = memo(function TuningLibrary() {
   ]);
 
   const close = () => {
-    setOpen(false);
+    onClose();
     setDraft(null);
     setNoteIndex(null);
     setError(null);
@@ -120,17 +121,7 @@ export const TuningLibrary = memo(function TuningLibrary() {
   const octave = selectedMidi !== null ? Math.floor(selectedMidi / 12) - 1 : 0;
 
   return (
-    <>
-      <Pressable
-        testID="tuning-library"
-        accessibilityRole="button"
-        accessibilityLabel="Tunings and instruments"
-        onPress={() => { setFilter(current.instrument); setOpen(true); }}
-        style={styles.launch}
-      >
-        <Text style={styles.buttonText}>Tunings</Text>
-      </Pressable>
-      <Modal visible={open} transparent animationType="slide" onRequestClose={close}>
+      <Modal visible={open} transparent animationType="slide" onRequestClose={close} onShow={() => setFilter(current.instrument)}>
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           style={[styles.overlay, { paddingTop: insets.top + spacing.md }]}
@@ -333,12 +324,10 @@ export const TuningLibrary = memo(function TuningLibrary() {
           </View>
         </KeyboardAvoidingView>
       </Modal>
-    </>
   );
 });
 
-const styles = StyleSheet.create({
-  launch: { minHeight: TOUCH, justifyContent: 'center', paddingHorizontal: spacing.md, marginLeft: spacing.lg, borderRadius: radius.md, backgroundColor: colors.surfaceRaised },
+const createStyles = ({ colors, radius }: Theme) => StyleSheet.create({
   overlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: '#00000099' },
   sheet: { flex: 1, maxHeight: '96%', borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, backgroundColor: colors.surface },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm },
@@ -351,8 +340,8 @@ const styles = StyleSheet.create({
   action: { minHeight: TOUCH, borderRadius: radius.md, backgroundColor: colors.surfaceRaised, padding: spacing.md, alignItems: 'center', justifyContent: 'center' },
   smallAction: { minHeight: TOUCH, paddingHorizontal: spacing.md, justifyContent: 'center' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  chip: { minHeight: TOUCH, minWidth: TOUCH, paddingHorizontal: spacing.md, borderRadius: radius.sm, backgroundColor: colors.surfaceRaised, alignItems: 'center', justifyContent: 'center' },
-  selected: { backgroundColor: colors.accent },
+  chip: { minHeight: TOUCH, minWidth: TOUCH, paddingHorizontal: spacing.md, borderRadius: radius.sm, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surfaceRaised, alignItems: 'center', justifyContent: 'center' },
+  selected: { backgroundColor: colors.selection, borderColor: colors.accent },
   disabled: { opacity: 0.35 },
   tuningRow: { flexDirection: 'row', gap: spacing.sm },
   tuning: { flex: 1, minHeight: TOUCH, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.surfaceRaised, gap: spacing.xs },

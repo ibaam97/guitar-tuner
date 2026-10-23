@@ -1,3 +1,4 @@
+import { Feather } from '@react-native-vector-icons/feather';
 import { type ReactNode, useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, AppState, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -7,12 +8,14 @@ import {
   openAppSettings,
   requestMicPermission,
 } from '../audio/permissions';
-import { colors, radius, spacing, TOUCH } from '../theme';
+import { useThemedStyles } from '../hooks/useTheme';
+import { spacing, type Theme, TOUCH } from '../theme';
 
 type GateState = MicPermission | 'checking';
 
 /** Renders children only once microphone access is granted; otherwise explains what to do. */
 export function PermissionGate({ children }: { children: ReactNode }) {
+  const { colors, styles } = useThemedStyles(createStyles);
   const [state, setState] = useState<GateState>('checking');
 
   const refresh = useCallback(() => {
@@ -45,7 +48,7 @@ export function PermissionGate({ children }: { children: ReactNode }) {
   if (state === 'undetermined') {
     return (
       <View style={styles.center} testID="permission-request">
-        <Text style={styles.icon}>🎸</Text>
+        <Feather name="mic" size={48} color={colors.accent} accessible={false} importantForAccessibility="no" />
         <Text style={styles.title}>Microphone needed</Text>
         <Text style={styles.body}>
           The tuner listens to your guitar through the microphone. Audio is analysed on-device and never
@@ -58,7 +61,7 @@ export function PermissionGate({ children }: { children: ReactNode }) {
 
   return (
     <View style={styles.center} testID="permission-denied">
-      <Text style={styles.icon}>🎙️</Text>
+      <Feather name="mic-off" size={48} color={colors.textDim} accessible={false} importantForAccessibility="no" />
       <Text style={styles.title}>Microphone access is off</Text>
       <Text style={styles.body}>
         {Platform.OS === 'ios'
@@ -74,6 +77,7 @@ export function PermissionGate({ children }: { children: ReactNode }) {
 }
 
 function Button(props: { testID: string; label: string; onPress: () => void; variant?: 'primary' | 'secondary' }) {
+  const { colors, styles } = useThemedStyles(createStyles);
   const secondary = props.variant === 'secondary';
   return (
     <Pressable
@@ -87,9 +91,8 @@ function Button(props: { testID: string; label: string; onPress: () => void; var
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = ({ colors, radius }: Theme) => StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.xxl, gap: spacing.lg },
-  icon: { fontSize: 56 },
   title: { color: colors.text, fontSize: 24, fontWeight: '700', textAlign: 'center' },
   body: { color: colors.textDim, fontSize: 16, lineHeight: 22, textAlign: 'center' },
   button: {
@@ -101,5 +104,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   buttonSecondary: { backgroundColor: colors.surfaceRaised },
-  buttonText: { color: '#fff', fontSize: 17, fontWeight: '700' },
+  buttonText: { color: colors.onAccent, fontSize: 17, fontWeight: '700' },
 });

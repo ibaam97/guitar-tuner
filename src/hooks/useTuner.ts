@@ -5,7 +5,7 @@ import { AppState } from 'react-native';
 import { type SharedValue, useSharedValue } from 'react-native-reanimated';
 
 import type { AudioFrame, AudioSource } from '../audio/AudioSource';
-import { playReferenceTone, REFERENCE_TONE_SECONDS, stopReferenceTone } from '../audio/referenceTone';
+import { playReferenceTone, playTuningReference, REFERENCE_TONE_SECONDS, stopReferenceTone } from '../audio/referenceTone';
 import { MIC_SENSITIVITY, type MicSensitivity } from '../dsp/detectionSettings';
 import { PitchTracker } from '../dsp/PitchTracker';
 import { computeReading, InTuneTrigger, type ReadingConfig, sameDisplay, type TunerReading } from '../music/reading';
@@ -33,6 +33,9 @@ export interface UseTunerResult {
   /** 1 while a pitch is being tracked, 0 otherwise. */
   activeSV: SharedValue<number>;
   playTone: (frequency: number) => void;
+  playTuning: () => void;
+  stopPlayback: () => void;
+  playback: 'note' | 'tuning' | null;
 }
 
 export function useTuner(options: UseTunerOptions): UseTunerResult {
@@ -41,6 +44,9 @@ export function useTuner(options: UseTunerOptions): UseTunerResult {
   const [status, setStatus] = useState<TunerStatus>('idle');
   const [error, setError] = useState<string | null>(null);
   const [reading, setReading] = useState<TunerReading | null>(null);
+  const [playback, setPlayback] = useState<'note' | 'tuning' | null>(null);
+  const playbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const playbackRequest = useRef(0);
   const centsSV = useSharedValue(0);
   const activeSV = useSharedValue(0);
 
@@ -76,6 +82,21 @@ export function useTuner(options: UseTunerOptions): UseTunerResult {
     trigger.reset();
     publish(null);
   }, [tracker, trigger, publish]);
+
+  const stopPlayback = useCallback(() => {
+    playbackRequest.current += 1;
+    if (playbackTimer.current !== null) {
+      clearTimeout(playbackTimer.current);
+      playbackTimer.current = null;
+    }
+    stopReferenceTone();
+    muteUntil.current = Date.now() + TONE_TAIL_MS;
+    setPlayback(null);
+    clear();
+  }, [clear]);
+
+  // Cancel the old schedule when its targets change or the tuner unmounts.
+  useEffect(() => stopPlayback, [strings, a4, chromatic, stopPlayback]);
 
   const processFrame = useCallback(
     (frame: AudioFrame) => {
@@ -140,7 +161,7 @@ export function useTuner(options: UseTunerOptions): UseTunerResult {
     };
 
     const stop = async () => {
-      stopReferenceTone();
+      stopPlayback();
       deactivateKeepAwake(KEEP_AWAKE_TAG).catch(() => undefined);
       try {
         await source.stop();
@@ -163,23 +184,44 @@ export function useTuner(options: UseTunerOptions): UseTunerResult {
       sub.remove();
       stop();
     };
-  }, [enabled, source, clear]);
+  }, [enabled, source, clear, stopPlayback]);
 
-  const playTone = useCallback(
-    (frequency: number) => {
-      playReferenceTone(frequency).then(
-        () => {
-          muteUntil.current = Date.now() + REFERENCE_TONE_SECONDS * 1000 + TONE_TAIL_MS;
+  const startPlayback = useCallback(
+    (requestSound: { kind: 'note'; frequency: number } | { kind: 'tuning' }) => {
+      stopPlayback();
+      if (!enabled || AppState.currentState === 'background' || AppState.currentState === 'inactive') return;
+      const request = playbackRequest.current;
+      // Gate capture before resuming native audio so the first reference frame cannot leak through.
+      muteUntil.current = Infinity;
+      setPlayback(requestSound.kind);
+      const sound = requestSound.kind === 'tuning'
+        ? playTuningReference(strings.map((string) => string.frequency))
+        : playReferenceTone(requestSound.frequency).then(() => REFERENCE_TONE_SECONDS + 0.05);
+      sound.then(
+        (duration) => {
+          if (request !== playbackRequest.current) return;
+          muteUntil.current = Date.now() + duration * 1000 + TONE_TAIL_MS;
           clear();
           setError(null);
+          playbackTimer.current = setTimeout(() => {
+            playbackTimer.current = null;
+            stopReferenceTone();
+            setPlayback(null);
+          }, duration * 1000);
         },
         (e) => {
+          if (request !== playbackRequest.current) return;
+          muteUntil.current = Date.now();
+          setPlayback(null);
           setError(e instanceof Error ? e.message : String(e));
         },
       );
     },
-    [clear],
+    [clear, enabled, stopPlayback, strings],
   );
 
-  return { status, error, reading, centsSV, activeSV, playTone };
+  const playTone = useCallback((frequency: number) => startPlayback({ kind: 'note', frequency }), [startPlayback]);
+  const playTuning = useCallback(() => startPlayback({ kind: 'tuning' }), [startPlayback]);
+
+  return { status, error, reading, centsSV, activeSV, playTone, playTuning, stopPlayback, playback };
 }

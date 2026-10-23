@@ -39,6 +39,6 @@ name: Chromatic mode detects any note and hides strings
     timeout: 20000
 
 - tapOn:
-    id: chromatic-toggle
+    id: instrument-mode
 - assertVisible:
     id: string-0

@@ -1,0 +1,143 @@
+appId: com.ibrahimayodeji.guitartuner
+name: Styles, light and dark modes apply and persist
+---
+- runFlow: subflows/launch-granted.yaml
+- runFlow:
+    file: subflows/feed.yaml
+    env:
+      FREQ: "110"
+- extendedWaitUntil:
+    visible:
+      id: note-name
+      text: A
+    timeout: 20000
+- tapOn:
+    id: string-1
+- assertVisible:
+    id: lock-status
+    text: ".*Locked to string 5.*"
+- assertVisible:
+    id: string-lock-1
+- tapOn:
+    id: e2e-hide
+- assertNotVisible:
+    id: e2e-panel
+- assertVisible:
+    id: lock-status
+    text: ".*Locked to string 5.*"
+- tapOn:
+    id: settings-action
+- tapOn:
+    id: appearance-options
+- tapOn:
+    id: appearance-mode-light
+- tapOn:
+    id: appearance-style-studio
+- tapOn:
+    id: appearance-done
+- tapOn:
+    id: settings-done
+- takeScreenshot: studio-light-tuner
+- tapOn:
+    id: settings-action
+- tapOn:
+    id: appearance-options
+- tapOn:
+    id: appearance-mode-dark
+- tapOn:
+    id: appearance-done
+- tapOn:
+    id: settings-done
+- takeScreenshot: studio-dark-tuner
+- tapOn:
+    id: settings-action
+- tapOn:
+    id: appearance-options
+- tapOn:
+    id: appearance-style-stage
+- tapOn:
+    id: appearance-done
+- tapOn:
+    id: settings-done
+- assertVisible:
+    id: analog-meter
+- assertVisible:
+    id: quick-settings
+    text: ".*90 percent clarity.*"
+- tapOn:
+    id: quick-settings
+- assertVisible:
+    id: a4-value
+    text: A4 440 Hz
+- tapOn:
+    id: settings-done
+- takeScreenshot: stage-dark-tuner
+- tapOn:
+    id: settings-action
+- tapOn:
+    id: appearance-options
+- tapOn:
+    id: appearance-mode-light
+- tapOn:
+    id: appearance-done
+- tapOn:
+    id: settings-done
+- assertVisible:
+    id: quick-settings
+    text: ".*90 percent clarity.*"
+- takeScreenshot: stage-light-tuner
+- tapOn:
+    id: settings-action
+- tapOn:
+    id: appearance-options
+- tapOn:
+    id: appearance-style-paper
+- tapOn:
+    id: appearance-done
+- tapOn:
+    id: settings-done
+- takeScreenshot: paper-light-tuner
+- tapOn:
+    id: settings-action
+- tapOn:
+    id: appearance-options
+- tapOn:
+    id: appearance-mode-dark
+- tapOn:
+    id: appearance-done
+- assertVisible:
+    id: appearance-options
+    text: ".*Paper / Dark"
+- tapOn:
+    id: settings-done
+- assertVisible:
+    id: lock-status
+    text: ".*Locked to string 5.*"
+- extendedWaitUntil:
+    visible:
+      id: note-name
+      text: A
+    timeout: 20000
+- takeScreenshot: paper-dark-tuner
+- launchApp:
+    stopApp: true
+    permissions:
+      microphone: allow
+- tapOn:
+    id: settings-action
+- assertVisible:
+    id: appearance-options
+    text: ".*Paper / Dark"
+- tapOn:
+    id: appearance-options
+- tapOn:
+    id: appearance-mode-system
+- tapOn:
+    id: appearance-style-studio
+- tapOn:
+    id: appearance-done
+- assertVisible:
+    id: appearance-options
+    text: ".*Studio / Follow system"
+- tapOn:
+    id: settings-done

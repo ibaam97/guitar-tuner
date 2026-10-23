@@ -1,0 +1,22 @@
+appId: com.ibrahimayodeji.guitartuner
+name: Play tuning control keeps simulator stable
+---
+- runFlow: subflows/launch-granted.yaml
+- assertVisible:
+    id: play-tuning
+- tapOn:
+    id: play-tuning
+- assertVisible:
+    id: audio-error
+    text: Reference tones are unavailable in the iOS simulator. Use a physical device.
+- runFlow:
+    file: subflows/feed.yaml
+    env:
+      FREQ: "110"
+- extendedWaitUntil:
+    visible:
+      id: note-name
+      text: A
+    timeout: 20000
+- assertVisible:
+    id: play-tuning

@@ -17,6 +17,8 @@ name: Locking a string overrides auto-select
 - assertVisible:
     id: lock-status
     text: "Locked to string 6 \\(E\\).*"
+- assertVisible:
+    id: string-lock-0
 - extendedWaitUntil:
     visible:
       id: note-name
@@ -33,7 +35,9 @@ name: Locking a string overrides auto-select
     id: string-0
 - assertVisible:
     id: lock-status
-    text: "Auto.*"
+    text: "Tap to lock.*"
+- assertNotVisible:
+    id: string-lock-0
 - extendedWaitUntil:
     visible:
       id: note-name

@@ -3,11 +3,13 @@ import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-nati
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CLARITY_MAX, CLARITY_MIN, CLARITY_STEP, MIC_SENSITIVITY, MIC_SENSITIVITY_LEVELS } from '../dsp/detectionSettings';
+import { useThemedStyles } from '../hooks/useTheme';
 import { useSettings } from '../state/settingsStore';
-import { colors, radius, spacing, TOUCH } from '../theme';
+import { spacing, type Theme, TOUCH } from '../theme';
 import { StepButton } from './Controls';
 
 export const DetectionOptions = memo(function DetectionOptions() {
+  const { styles } = useThemedStyles(createStyles);
   const [open, setOpen] = useState(false);
   const insets = useSafeAreaInsets();
   const { micSensitivity, clarityThreshold, setMicSensitivity, setClarityThreshold, resetDetectionSettings } = useSettings();
@@ -109,18 +111,19 @@ export const DetectionOptions = memo(function DetectionOptions() {
   );
 });
 
-const styles = StyleSheet.create({
+const createStyles = ({ colors, radius }: Theme) => StyleSheet.create({
   openButton: {
-    minHeight: TOUCH,
+    flex: 1,
+    minWidth: 140,
+    minHeight: TOUCH + 20,
     borderRadius: radius.md,
     backgroundColor: colors.surface,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: spacing.sm,
+    borderWidth: 1,
+    borderColor: colors.border,
+    justifyContent: 'center',
+    gap: spacing.xs,
   },
   summary: { color: colors.textDim, fontSize: 13 },
   overlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: '#00000099' },
@@ -129,12 +132,12 @@ const styles = StyleSheet.create({
   title: { color: colors.text, fontSize: 22, fontWeight: '700' },
   label: { color: colors.text, fontSize: 17, fontWeight: '600', marginTop: spacing.sm },
   description: { color: colors.textDim, fontSize: 14, lineHeight: 21 },
-  levels: { flexDirection: 'row', gap: spacing.sm },
-  level: { flex: 1, minHeight: TOUCH, borderRadius: radius.md, backgroundColor: colors.surfaceRaised, alignItems: 'center', justifyContent: 'center', padding: spacing.sm },
-  selected: { backgroundColor: colors.accent },
+  levels: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  level: { flex: 1, minWidth: 70, minHeight: TOUCH, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surfaceRaised, alignItems: 'center', justifyContent: 'center', padding: spacing.sm },
+  selected: { backgroundColor: colors.selection, borderColor: colors.accent },
   clarityRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.xl },
   clarityValue: { color: colors.text, fontSize: 26, fontWeight: '600', fontVariant: ['tabular-nums'], minWidth: 80, textAlign: 'center' },
-  action: { minHeight: TOUCH, borderRadius: radius.md, backgroundColor: colors.surfaceRaised, padding: spacing.md, alignItems: 'center', justifyContent: 'center' },
+  action: { minHeight: TOUCH, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surfaceRaised, padding: spacing.md, alignItems: 'center', justifyContent: 'center' },
   buttonText: { color: colors.text, fontSize: 15, fontWeight: '600' },
   pressed: { opacity: 0.6 },
 });

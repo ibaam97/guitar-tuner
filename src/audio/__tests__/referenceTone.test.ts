@@ -2,22 +2,27 @@ import * as Device from 'expo-device';
 import { Platform } from 'react-native';
 import { AudioContext } from 'react-native-audio-api';
 
-import { disposeReferenceTone, playReferenceTone } from '../referenceTone';
+import { disposeReferenceTone, playReferenceTone, playTuningReference, stopReferenceTone } from '../referenceTone';
 import { configureAudioSession } from '../session';
 
 jest.mock('expo-device', () => ({ __esModule: true, isDevice: false }));
 jest.mock('react-native-audio-api', () => ({ AudioContext: jest.fn(() => mockContext) }));
 jest.mock('../session', () => ({ configureAudioSession: jest.fn() }));
 
-function makeContext() {
-  const osc = {
+function makeOscillator() {
+  return {
     type: 'sine',
     frequency: { setValueAtTime: jest.fn() },
     connect: jest.fn(),
     start: jest.fn(),
     stop: jest.fn(),
+    disconnect: jest.fn(),
+    onEnded: null as (() => void) | null,
   };
-  const gain = {
+}
+
+function makeGain() {
+  return {
     gain: {
       setValueAtTime: jest.fn(),
       exponentialRampToValueAtTime: jest.fn(),
@@ -25,14 +30,19 @@ function makeContext() {
     connect: jest.fn(),
     disconnect: jest.fn(),
   };
+}
+
+function makeContext() {
+  const osc = makeOscillator();
+  const gain = makeGain();
   return {
     state: 'suspended',
     currentTime: 10,
     destination: {},
     resume: jest.fn().mockResolvedValue(undefined),
     close: jest.fn().mockResolvedValue(undefined),
-    createOscillator: jest.fn(() => osc),
-    createGain: jest.fn(() => gain),
+    createOscillator: jest.fn(makeOscillator).mockReturnValueOnce(osc),
+    createGain: jest.fn(makeGain).mockReturnValueOnce(gain),
     osc,
     gain,
   };
@@ -91,4 +101,56 @@ it('propagates a native resume rejection rather than reporting successful playba
 
   await expect(playReferenceTone(110)).rejects.toThrow('Session unavailable');
   expect(context.createOscillator).not.toHaveBeenCalled();
+});
+
+it('schedules distinct sequential voices and a simultaneous level-normalized chord', async () => {
+  jest.replaceProperty(Platform, 'OS', 'android');
+  const frequencies = [440, 220, 330, 550];
+  const duration = await playTuningReference(frequencies);
+  expect(duration).toBeCloseTo(6.3);
+  expect(mockContext.createOscillator).toHaveBeenCalledTimes(8);
+  const oscillators = mockContext.createOscillator.mock.results.map((result) => result.value);
+  const gains = mockContext.createGain.mock.results.map((result) => result.value);
+  for (let index = 0; index < 4; index += 1) {
+    expect(oscillators[index].frequency.setValueAtTime).toHaveBeenCalledWith(frequencies[index], 10 + index);
+    expect(oscillators[index].start).toHaveBeenCalledWith(10 + index);
+    expect(oscillators[index + 4].frequency.setValueAtTime).toHaveBeenCalledWith(frequencies[index], 14.25);
+    expect(oscillators[index + 4].start).toHaveBeenCalledWith(14.25);
+    expect(gains[index + 4].gain.exponentialRampToValueAtTime).toHaveBeenCalledWith(0.15, 14.27);
+  }
+  stopReferenceTone();
+  for (const osc of oscillators) {
+    expect(osc.stop).toHaveBeenLastCalledWith();
+    expect(osc.disconnect).toHaveBeenCalledTimes(1);
+  }
+  for (const gain of gains) expect(gain.disconnect).toHaveBeenCalledTimes(1);
+});
+
+it('cancels pending playback before native resume completes', async () => {
+  jest.replaceProperty(Platform, 'OS', 'android');
+  let finishResume = () => {};
+  mockContext.resume.mockImplementationOnce(() => new Promise<void>((resolve) => { finishResume = resolve; }));
+  const pending = playTuningReference([110, 220, 330, 440]);
+  stopReferenceTone();
+  finishResume();
+  await pending;
+  expect(mockContext.createOscillator).not.toHaveBeenCalled();
+});
+
+it('rejects tuning playback safely on iOS simulators', async () => {
+  jest.replaceProperty(Platform, 'OS', 'ios');
+  jest.replaceProperty(Device, 'isDevice', false);
+  await expect(playTuningReference([110, 220, 330, 440])).rejects.toThrow('iOS simulator');
+  expect(AudioContext).not.toHaveBeenCalled();
+});
+
+it('disconnects completed voices and cancels the old sequence when a single note starts', async () => {
+  jest.replaceProperty(Platform, 'OS', 'android');
+  await playTuningReference([110, 220, 330, 440]);
+  const first = mockContext.osc;
+  first.onEnded?.();
+  expect(first.disconnect).toHaveBeenCalledTimes(1);
+  await playReferenceTone(82.41);
+  expect(first.disconnect).toHaveBeenCalledTimes(1);
+  expect(mockContext.createOscillator).toHaveBeenCalledTimes(9);
 });
