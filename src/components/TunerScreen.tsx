@@ -3,9 +3,7 @@ import { useMemo, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import type { AudioSource } from '../audio/AudioSource';
-import { MicAudioSource } from '../audio/MicAudioSource';
-import { SyntheticAudioSource } from '../audio/SyntheticAudioSource';
+import { sharedAudioSource, syntheticAudioSource } from '../audio/sharedAudioSource';
 import { MIC_SENSITIVITY } from '../dsp/detectionSettings';
 import { E2EPanel, IS_E2E } from '../e2e/E2EPanel';
 import { useThemedStyles } from '../hooks/useTheme';
@@ -20,9 +18,6 @@ import { StringSelector } from './StringSelector';
 import { TunerSettings } from './TunerSettings';
 import { TuningLibrary } from './TuningLibrary';
 
-// One source for the app's lifetime; opening a sheet never remounts capture.
-const audioSource: AudioSource = IS_E2E ? new SyntheticAudioSource() : new MicAudioSource();
-
 export function TunerScreen() {
   const { colors, styles, style } = useThemedStyles(createStyles);
   const [sheet, setSheet] = useState<'library' | 'settings' | null>(null);
@@ -31,7 +26,7 @@ export function TunerScreen() {
   const tuning = getTuning(tuningId, customTunings);
   const strings = useMemo(() => getStrings(tuning, a4), [tuning, a4]);
   const { status, error, reading, centsSV, activeSV, playTone, playTuning, stopPlayback, playback } = useTuner({
-    enabled: true, source: audioSource, a4, chromatic, strings, lockedString, micSensitivity, clarityThreshold,
+    enabled: true, source: sharedAudioSource, a4, chromatic, strings, lockedString, micSensitivity, clarityThreshold,
     preferFlats: !chromatic && tuning.preferFlats,
   });
   const target = strings[lockedString ?? reading?.stringIndex ?? -1];
@@ -62,9 +57,20 @@ export function TunerScreen() {
     <View style={[styles.screen, { paddingTop: insets.top + spacing.sm, paddingBottom: Math.max(insets.bottom, spacing.sm) }]}>
       <View style={styles.header}>
         <Text style={styles.title}>Guitar Tuner</Text>
-        <Text testID="listen-status" style={[styles.badge, status === 'error' && styles.badgeError]}>
-          {playback ? 'Reference playback' : status === 'listening' ? '● Listening' : status === 'error' ? 'Mic error' : '○ Paused'}
-        </Text>
+        <View style={styles.headerActions}>
+          <Text testID="listen-status" style={[styles.badge, status === 'error' && styles.badgeError]}>
+            {playback ? 'Reference playback' : status === 'listening' ? '● Listening' : status === 'error' ? 'Mic error' : '○ Paused'}
+          </Text>
+          <Pressable
+            testID="settings-action"
+            accessibilityRole="button"
+            accessibilityLabel="Tuner settings"
+            onPress={() => setSheet('settings')}
+            style={({ pressed }) => [styles.settingsAction, pressed && styles.pressed]}
+          >
+            <Feather name="settings" size={20} color={colors.textDim} accessible={false} importantForAccessibility="no" />
+          </Pressable>
+        </View>
       </View>
       <ScrollView
         style={styles.scroll}
@@ -88,7 +94,7 @@ export function TunerScreen() {
             <Feather name="chevron-down" size={22} color={colors.textDim} accessible={false} importantForAccessibility="no" />
           </Pressable>
         </View>
-        {IS_E2E && audioSource instanceof SyntheticAudioSource ? <E2EPanel source={audioSource} /> : null}
+        {IS_E2E && syntheticAudioSource ? <E2EPanel source={syntheticAudioSource} /> : null}
         {error ? <Text testID="audio-error" accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
         <View style={styles.display}>
           {style === 'stage' ? <CentsMeter centsSV={centsSV} activeSV={activeSV} /> : null}
@@ -123,17 +129,6 @@ export function TunerScreen() {
           </Pressable>
         </View>
       </ScrollView>
-      <View style={styles.toolbar} accessibilityRole="toolbar" accessibilityLabel="Tuner controls">
-        <Pressable testID="tune-action" accessibilityRole="button" accessibilityState={{ selected: sheet === null }} onPress={() => setSheet(null)} style={styles.toolbarAction}>
-          <Text style={[styles.toolbarText, sheet === null && styles.toolbarSelected]}>Tune</Text>
-        </Pressable>
-        <Pressable testID="library-action" accessibilityRole="button" onPress={() => setSheet('library')} style={styles.toolbarAction}>
-          <Text style={[styles.toolbarText, sheet === 'library' && styles.toolbarSelected]}>Library</Text>
-        </Pressable>
-        <Pressable testID="settings-action" accessibilityRole="button" onPress={() => setSheet('settings')} style={styles.toolbarAction}>
-          <Text style={[styles.toolbarText, sheet === 'settings' && styles.toolbarSelected]}>Settings</Text>
-        </Pressable>
-      </View>
       <TuningLibrary open={sheet === 'library'} onClose={() => setSheet(null)} />
       <TunerSettings open={sheet === 'settings'} onClose={() => setSheet(null)} />
     </View>
@@ -143,6 +138,8 @@ export function TunerScreen() {
 const createStyles = ({ colors, radius, style }: Theme) => StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.xl, gap: spacing.sm },
+  headerActions: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexShrink: 1 },
+  settingsAction: { minWidth: TOUCH, minHeight: TOUCH, alignItems: 'center', justifyContent: 'center' },
   title: { color: colors.text, fontSize: 21, fontWeight: style === 'paper' ? '400' : '700', flexShrink: 1, letterSpacing: -0.7, fontFamily: style === 'paper' ? Platform.OS === 'ios' ? 'Georgia' : 'serif' : undefined },
   badge: { color: colors.textDim, fontSize: 11, flexShrink: 1, textAlign: 'right' },
   badgeError: { color: colors.far },
@@ -172,9 +169,5 @@ const createStyles = ({ colors, radius, style }: Theme) => StyleSheet.create({
   },
   quickText: { color: colors.textDim, fontSize: 11 },
   quickValue: { color: colors.text, fontWeight: '500' },
-  toolbar: { marginHorizontal: spacing.xl, borderTopWidth: 1, borderTopColor: colors.border, flexDirection: 'row' },
-  toolbarAction: { flex: 1, minHeight: TOUCH, padding: spacing.sm, justifyContent: 'center', alignItems: 'center' },
-  toolbarText: { color: colors.textDim, fontSize: 12 },
-  toolbarSelected: { color: colors.accent, fontWeight: '700' },
   pressed: { opacity: 0.6 },
 });

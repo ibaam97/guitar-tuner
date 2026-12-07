@@ -24,7 +24,7 @@ name: Tuning presets show the right six strings
 - assertVisible: "String 1, E4"
 
 - tapOn:
-    id: library-action
+    id: tuning-library
 - scrollUntilVisible:
     element:
       id: library-dadgad

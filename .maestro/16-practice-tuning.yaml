@@ -1,0 +1,45 @@
+appId: com.ibrahimayodeji.guitartuner
+name: Speed Builder warns about Drop D and uses the selected tuning
+---
+- runFlow: subflows/launch-granted.yaml
+- tapOn:
+    id: tuning-library
+- scrollUntilVisible:
+    element:
+      id: library-dropD
+    direction: DOWN
+- tapOn:
+    id: library-dropD
+- assertVisible:
+    id: mode-label
+    text: Drop D
+- tapOn:
+    id: tab-practice
+- scrollUntilVisible:
+    element:
+      id: browse-workouts
+    direction: DOWN
+- tapOn:
+    id: browse-workouts
+- scrollUntilVisible:
+    element:
+      id: workout-speed-builder
+    direction: DOWN
+- tapOn:
+    id: workout-speed-builder
+- scrollUntilVisible:
+    element:
+      id: start-practice
+    direction: UP
+- assertVisible: "This workout is designed for Standard tuning. Notes will be derived from your selected tuning."
+- tapOn:
+    id: start-practice
+- assertVisible: "A minor pentatonic fragment"
+- assertVisible: "String 6 · fret 5"
+- assertVisible: "G2"
+- assertVisible:
+    id: practice-fretboard
+- tapOn: "End practice session"
+- assertVisible: "Session complete"
+- tapOn: "Done"
+- assertVisible: "A minor pentatonic fragment"

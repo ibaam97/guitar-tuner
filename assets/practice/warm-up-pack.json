@@ -1,0 +1,87 @@
+{
+  "id": "warm-up-pack",
+  "name": "Warm-up Pack",
+  "category": "general",
+  "description": "A short, repeatable warm-up for clean fretting, relaxed movement, and an easy start.",
+  "reviewed": false,
+  "blocks": [
+    {
+      "id": "chromatic-ladder",
+      "durationSeconds": 240,
+      "teachingNote": "Keep each finger close to the fretboard and use a relaxed, even touch.",
+      "drill": {
+        "type": "tempoLadder",
+        "label": "Chromatic 1-2-3-4",
+        "startBpm": 60,
+        "targetBpm": 100,
+        "step": 4,
+        "fineStep": 2,
+        "cleanRunsToAdvance": 3,
+        "exercise": {
+          "type": "noteSequence",
+          "label": "Chromatic 1-2-3-4",
+          "loop": true,
+          "direction": "up-and-down",
+          "subdivision": "eighth",
+          "notes": [
+            {"note":"F","octave":2,"string":6,"fret":1},
+            {"note":"F#","octave":2,"string":6,"fret":2},
+            {"note":"G","octave":2,"string":6,"fret":3},
+            {"note":"G#","octave":2,"string":6,"fret":4},
+            {"note":"A#","octave":2,"string":5,"fret":1},
+            {"note":"B","octave":2,"string":5,"fret":2},
+            {"note":"C","octave":3,"string":5,"fret":3},
+            {"note":"C#","octave":3,"string":5,"fret":4},
+            {"note":"D#","octave":3,"string":4,"fret":1},
+            {"note":"E","octave":3,"string":4,"fret":2},
+            {"note":"F","octave":3,"string":4,"fret":3},
+            {"note":"F#","octave":3,"string":4,"fret":4},
+            {"note":"G#","octave":3,"string":3,"fret":1},
+            {"note":"A","octave":3,"string":3,"fret":2},
+            {"note":"A#","octave":3,"string":3,"fret":3},
+            {"note":"B","octave":3,"string":3,"fret":4},
+            {"note":"C","octave":4,"string":2,"fret":1},
+            {"note":"C#","octave":4,"string":2,"fret":2},
+            {"note":"D","octave":4,"string":2,"fret":3},
+            {"note":"D#","octave":4,"string":2,"fret":4},
+            {"note":"F","octave":4,"string":1,"fret":1},
+            {"note":"F#","octave":4,"string":1,"fret":2},
+            {"note":"G","octave":4,"string":1,"fret":3},
+            {"note":"G#","octave":4,"string":1,"fret":4}
+          ]
+        }
+      }
+    },
+    {
+      "id": "spider-walk",
+      "durationSeconds": 240,
+      "teachingNote": "Use one finger per fret; move slowly enough to keep every note distinct.",
+      "drill": {
+        "type": "noteSequence",
+        "label": "Spider walk",
+        "loop": true,
+        "direction": "up-and-down",
+        "subdivision": "quarter",
+        "notes": [
+          {"note":"F","octave":2,"string":6,"fret":1},
+          {"note":"G","octave":2,"string":6,"fret":3},
+          {"note":"F#","octave":2,"string":6,"fret":2},
+          {"note":"G#","octave":2,"string":6,"fret":4},
+          {"note":"A#","octave":2,"string":5,"fret":1},
+          {"note":"C","octave":3,"string":5,"fret":3},
+          {"note":"B","octave":2,"string":5,"fret":2},
+          {"note":"C#","octave":3,"string":5,"fret":4},
+          {"note":"D#","octave":3,"string":4,"fret":1},
+          {"note":"F","octave":3,"string":4,"fret":3},
+          {"note":"E","octave":3,"string":4,"fret":2},
+          {"note":"F#","octave":3,"string":4,"fret":4}
+        ]
+      }
+    },
+    {
+      "id": "stretch",
+      "drill": {"type":"timer","label":"Gentle hand stretch","durationSeconds":120},
+      "teachingNote": "Keep stretches gentle. Stop if anything feels painful."
+    }
+  ]
+}

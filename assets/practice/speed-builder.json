@@ -1,0 +1,45 @@
+{
+  "id": "speed-builder",
+  "name": "Speed Builder",
+  "category": "general",
+  "description": "Build an even scale or riff gradually. Stay at a tempo you can play cleanly.",
+  "assumesStandardTuning": true,
+  "reviewed": false,
+  "blocks": [
+    {
+      "id": "a-minor-pentatonic",
+      "durationSeconds": 600,
+      "teachingNote": "Play this short A minor pentatonic fragment evenly; prioritize clear notes over speed.",
+      "drill": {
+        "type": "tempoLadder",
+        "label": "A minor pentatonic fragment",
+        "startBpm": 60,
+        "targetBpm": 120,
+        "step": 5,
+        "fineStep": 2,
+        "cleanRunsToAdvance": 3,
+        "exercise": {
+          "type": "noteSequence",
+          "label": "A minor pentatonic fragment",
+          "loop": true,
+          "direction": "up-and-down",
+          "subdivision": "eighth",
+          "notes": [
+            {"note":"A","octave":2,"string":6,"fret":5},
+            {"note":"C","octave":3,"string":6,"fret":8},
+            {"note":"D","octave":3,"string":5,"fret":5},
+            {"note":"E","octave":3,"string":5,"fret":7},
+            {"note":"G","octave":3,"string":4,"fret":5},
+            {"note":"A","octave":3,"string":4,"fret":7},
+            {"note":"C","octave":4,"string":3,"fret":5},
+            {"note":"D","octave":4,"string":3,"fret":7},
+            {"note":"E","octave":4,"string":2,"fret":5},
+            {"note":"G","octave":4,"string":2,"fret":8},
+            {"note":"A","octave":4,"string":1,"fret":5},
+            {"note":"C","octave":5,"string":1,"fret":8}
+          ]
+        }
+      }
+    }
+  ]
+}

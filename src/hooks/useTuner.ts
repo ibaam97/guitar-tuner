@@ -5,6 +5,7 @@ import { AppState } from 'react-native';
 import { type SharedValue, useSharedValue } from 'react-native-reanimated';
 
 import type { AudioFrame, AudioSource } from '../audio/AudioSource';
+import { isMicWindowMuted } from '../audio/micInputGate';
 import { playReferenceTone, playTuningReference, REFERENCE_TONE_SECONDS, stopReferenceTone } from '../audio/referenceTone';
 import { MIC_SENSITIVITY, type MicSensitivity } from '../dsp/detectionSettings';
 import { PitchTracker } from '../dsp/PitchTracker';
@@ -101,7 +102,7 @@ export function useTuner(options: UseTunerOptions): UseTunerResult {
   const processFrame = useCallback(
     (frame: AudioFrame) => {
       const now = Date.now();
-      if (now < muteUntil.current) return;
+      if (now < muteUntil.current || (frame.timeMs !== undefined && isMicWindowMuted(frame.timeMs))) return;
 
       const hz = tracker.push(frame.samples, frame.sampleRate, now);
       if (hz === null) {

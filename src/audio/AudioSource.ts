@@ -2,6 +2,8 @@ export interface AudioFrame {
   /** Mono PCM samples in [-1, 1]. May be a view the source reuses — copy before storing. */
   samples: Float32Array;
   sampleRate: number;
+  /** Monotonic time when this PCM hop reached JavaScript. */
+  timeMs?: number;
 }
 
 export type FrameListener = (frame: AudioFrame) => void;

@@ -35,7 +35,8 @@
           "androidPermissions": ["android.permission.RECORD_AUDIO"],
           "androidForegroundService": false
         }
-      ]
+      ],
+      "expo-router"
     ]
   }
 }

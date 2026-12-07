@@ -1,0 +1,32 @@
+appId: com.ibrahimayodeji.guitartuner
+name: Practice and Progress tabs preserve the live tuner
+---
+- runFlow: subflows/launch-granted.yaml
+- runFlow:
+    file: subflows/feed.yaml
+    env:
+      FREQ: "196"
+- extendedWaitUntil:
+    visible:
+      id: note-name
+      text: G
+    timeout: 10000
+- tapOn:
+    id: tab-practice
+- assertVisible:
+    id: practice-screen
+- assertVisible: "TODAY'S SESSION"
+- assertVisible: "Warm-up Pack"
+- tapOn:
+    id: tab-progress
+- assertVisible:
+    id: progress-screen
+- assertVisible: "Your practice history is coming soon"
+- tapOn:
+    id: tab-tune
+- assertVisible:
+    id: listen-status
+    text: ".*Listening"
+- assertVisible:
+    id: note-name
+    text: G

@@ -1,0 +1,39 @@
+appId: com.ibrahimayodeji.guitartuner
+name: Manual practice timing offset persists across relaunch
+---
+- runFlow: subflows/launch-granted.yaml
+- tapOn:
+    id: tab-practice
+- scrollUntilVisible:
+    element:
+      id: calibration-slider
+    direction: DOWN
+- assertVisible:
+    id: calibration-offset
+    text: "0 ms"
+- tapOn:
+    id: calibration-slider
+    point: "75%,50%"
+- assertVisible:
+    id: calibration-offset
+    text: "[1-9][0-9]* ms"
+- copyTextFrom:
+    id: calibration-offset
+- evalScript: ${output.savedOffset = maestro.copiedText}
+- launchApp:
+    permissions:
+      microphone: allow
+- extendedWaitUntil:
+    visible:
+      id: listen-status
+      text: ".*Listening"
+    timeout: 20000
+- tapOn:
+    id: tab-practice
+- scrollUntilVisible:
+    element:
+      id: calibration-slider
+    direction: DOWN
+- assertVisible:
+    id: calibration-offset
+    text: ${output.savedOffset}

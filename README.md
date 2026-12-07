@@ -13,6 +13,10 @@ A guitar tuner for iOS and Android, built with React Native, TypeScript and Expo
   Portrait, thumb-friendly controls and a scrollable layout for smaller screens or larger text.
   Screen stays awake while tuning.
 - Mic stream stops whenever the app leaves the foreground and restarts on return.
+- Tune, Practice and Progress tabs. Practice currently includes a timer, single-note drills,
+  a sample-accurate metronome, timing-offset calibration and two starter workouts.
+- The tuner remains mounted while switching tabs, so Practice shares the tuner's single
+  microphone stream rather than opening a second recorder.
 
 ## Audio library choice
 
@@ -29,13 +33,15 @@ A guitar tuner for iOS and Android, built with React Native, TypeScript and Expo
 ## Project layout
 
 ```
-App.tsx                       Root: SafeArea + PermissionGate + TunerScreen
+src/app/                       Expo Router root and Tune / Practice / Progress tabs
 app.json                      Expo config (bundle id, portrait, automatic appearance, audio-api plugin, no background audio)
 src/
   audio/                      Platform audio (only place that touches native modules)
     AudioSource.ts            AudioSource interface, HOP_SIZE (1024), PREFERRED_SAMPLE_RATE (48 kHz)
     MicAudioSource.ts         AudioRecorder → onAudioReady, serialised start/stop
     SyntheticAudioSource.ts   Tone generator for E2E builds
+    sharedAudioSource.ts      One capture source with listeners for Tune and Practice
+    metronome.ts              AudioContext click scheduling and visual beat timing
     session.ts                iOS session: playAndRecord + measurement mode (no AGC)
     permissions.ts            check / request / open Settings
     referenceTone.ts          Enveloped triangle-wave single/sequence/chord playback
@@ -50,8 +56,9 @@ src/
     stringMatch.ts            Closest string (log distance) + lock
     reading.ts                Combines the above into a display reading; in-tune haptic trigger
   hooks/useTuner.ts           Wires source → ring buffer → detect → smooth → UI; AppState, keep-awake, haptics
+  practice/                   Validated JSON workouts, note matching, calibration and session state machine
   state/settingsStore.ts      zustand + AsyncStorage (versioned custom tunings, selection, A4 and detection settings)
-  components/                 TunerScreen, TuningLibrary, TunerSettings, NoteDisplay, CentsMeter, StringSelector, Controls
+  components/                 Tuner and practice screens, session runner, SVG fretboard, settings and library
   theme.ts, hooks/useTheme.ts  Studio/Stage/Paper palettes, saved light/dark/system appearance
   e2e/E2EPanel.tsx            Test-only frequency controls (compiled in only with EXPO_PUBLIC_E2E=1)
 .maestro/                     Maestro E2E flows
@@ -246,6 +253,9 @@ npm run e2e:build:ios                 # Release build with EXPO_PUBLIC_E2E=1 ins
 npm run e2e                           # maestro test .maestro
 ```
 
+If an existing generated iOS project predates the Router, SVG or slider dependencies, sync it before building
+with `npx expo prebuild --platform ios`.
+
 Flows: mic-denied recovery UI, all six presets, in-tune / flat / sharp detection (incl. low-E octave check),
 string lock, chromatic mode, A4 shift + persistence across relaunch, background/foreground restart.
 Additional flows cover detection-option persistence, custom create/edit/rename/duplicate/delete with relaunch
@@ -253,6 +263,11 @@ persistence, bass B0 detection, re-entrant ukulele matching and the eight-string
 The reference-tone regression flow long-presses strings and checks that simulator playback is rejected with an
 explanation, pitch detection continues, and the app remains usable after background/foreground.
 Jest additionally checks that native tone scheduling is still enabled on physical iOS and Android devices.
+
+Practice flows cover tab navigation, the warm-up fretboard and session controls (including background pause),
+the Speed Builder tuning warning and derived note, and manual timing-offset persistence. To run only these
+flows, use `maestro test .maestro/1[4-7]-practice-*.yaml`. Simulator tests do not verify physical microphone
+capture, audible clicks, or speaker-to-mic latency.
 
 ## Troubleshooting
 

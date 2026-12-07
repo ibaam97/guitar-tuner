@@ -1,0 +1,50 @@
+appId: com.ibrahimayodeji.guitartuner
+name: Warm-up runs a fretboard drill and a pausable timer
+---
+- runFlow: subflows/launch-granted.yaml
+- tapOn:
+    id: tab-practice
+- tapOn:
+    id: start-practice
+- assertVisible: "Chromatic 1-2-3-4"
+- assertVisible: "F2"
+- assertVisible:
+    id: practice-fretboard
+- tapOn:
+    id: start-session
+- extendedWaitUntil:
+    visible: "Play the highlighted note"
+    timeout: 10000
+- tapOn: ".*Skip"
+- extendedWaitUntil:
+    visible: "Spider walk"
+    timeout: 5000
+- tapOn: ".*Skip"
+- extendedWaitUntil:
+    visible: "Timer drill"
+    timeout: 5000
+- assertVisible: "Gentle hand stretch · no microphone needed"
+- tapOn: ".*Pause"
+- assertVisible: "Paused"
+- copyTextFrom:
+    id: practice-timer
+- evalScript: ${output.pausedTime = maestro.copiedText}
+- pressKey: Home
+- launchApp:
+    stopApp: false
+- assertVisible: "Paused"
+- assertVisible:
+    id: practice-timer
+    text: ${output.pausedTime}
+- tapOn: ".*Resume"
+- assertVisible: "Timer drill"
+- pressKey: Home
+- launchApp:
+    stopApp: false
+- assertVisible: "Paused"
+- tapOn: ".*Resume"
+- tapOn: ".*Skip"
+- assertVisible: "Session complete"
+- tapOn: "Done"
+- assertVisible:
+    id: start-practice
