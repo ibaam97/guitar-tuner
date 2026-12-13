@@ -1,0 +1,81 @@
+{
+  "id": "lead-basics-week-4",
+  "name": "Lead Basics · Week 4",
+  "category": "lead",
+  "description": "Use the licks and scale to improvise over a loop.",
+  "reviewed": false,
+  "assumesStandardTuning": true,
+  "blocks": [
+    {
+      "id": "warm-up",
+      "durationSeconds": 180,
+      "drill": {
+        "type": "noteSequence",
+        "label": "A minor pentatonic shape 1",
+        "notes": [
+          {"note":"A","octave":2,"string":6,"fret":5},
+          {"note":"C","octave":3,"string":6,"fret":8},
+          {"note":"D","octave":3,"string":5,"fret":5},
+          {"note":"E","octave":3,"string":5,"fret":7},
+          {"note":"G","octave":3,"string":4,"fret":5},
+          {"note":"A","octave":3,"string":4,"fret":7},
+          {"note":"C","octave":4,"string":3,"fret":5},
+          {"note":"D","octave":4,"string":3,"fret":7},
+          {"note":"E","octave":4,"string":2,"fret":5},
+          {"note":"G","octave":4,"string":2,"fret":8},
+          {"note":"A","octave":4,"string":1,"fret":5},
+          {"note":"C","octave":5,"string":1,"fret":8}
+        ],
+        "root": "A",
+        "loop": true,
+        "direction": "up-and-down",
+        "subdivision": "quarter"
+      }
+    },
+    {
+      "id": "target-root",
+      "durationSeconds": 180,
+      "drill": {
+        "type": "noteSequence",
+        "label": "Find the A roots",
+        "notes": [
+          {"note":"A","octave":2,"string":6,"fret":5},
+          {"note":"A","octave":3,"string":4,"fret":7},
+          {"note":"A","octave":4,"string":1,"fret":5}
+        ],
+        "root": "A",
+        "loop": true,
+        "direction": "up-and-down",
+        "subdivision": "quarter"
+      },
+      "teachingNote": "Know where home is before you improvise."
+    },
+    {
+      "id": "improvise-am",
+      "drill": {
+        "type": "timer",
+        "label": "Improvise over an A minor loop",
+        "durationSeconds": 480
+      },
+      "teachingNote": "Loop an A minor backing track. Play one lick, rest for a bar, then answer it with a variation. End phrases on A."
+    },
+    {
+      "id": "improvise-g",
+      "drill": {
+        "type": "timer",
+        "label": "Improvise in G major",
+        "durationSeconds": 300
+      },
+      "teachingNote": "Over a G major loop, use the one-octave shape and end phrases on G."
+    },
+    {
+      "id": "song",
+      "drill": {
+        "type": "song",
+        "label": "Song practice",
+        "technique": "blues",
+        "durationSeconds": 240
+      }
+    }
+  ]
+}

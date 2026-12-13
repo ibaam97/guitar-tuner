@@ -1,0 +1,16 @@
+{
+  "id": "first-chords-week-3",
+  "name": "First Chords · Week 3",
+  "category": "general",
+  "description": "Learn D and Dm, focusing on clear notes from the fourth string down.",
+  "reviewed": false,
+  "assumesStandardTuning": true,
+  "blocks": [
+    { "id": "warm-up", "drill": { "type": "timer", "label": "Relaxed warm-up", "durationSeconds": 180 } },
+    { "id": "d-major", "drill": { "type": "chordCheck", "label": "D major", "chord": "D", "voicing": [null, null, 0, 2, 3, 2], "durationSeconds": 120 } },
+    { "id": "d-minor", "drill": { "type": "chordCheck", "label": "D minor", "chord": "Dm", "voicing": [null, null, 0, 2, 3, 1], "durationSeconds": 120 } },
+    { "id": "changes", "drill": { "type": "chordChanges", "label": "D to Dm changes", "chords": ["D", "Dm"], "durationSeconds": 60, "sets": 3, "restSeconds": 15 } },
+    { "id": "strum", "drill": { "type": "strumPattern", "label": "Steady D and Dm strum", "pattern": ["down", "rest", "down", "up", "rest", "up", "down", "up"], "bpm": 60, "bars": 16 } },
+    { "id": "song", "drill": { "type": "song", "label": "Song practice", "technique": "open-chords", "durationSeconds": 600 }, "teachingNote": "Keep the low E and A strings quiet while strumming these D shapes." }
+  ]
+}

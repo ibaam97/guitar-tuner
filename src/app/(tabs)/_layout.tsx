@@ -3,6 +3,7 @@ import { Tabs } from 'expo-router';
 
 import { PermissionGate } from '../../components/PermissionGate';
 import { useTheme } from '../../hooks/useTheme';
+import { tabBarStyle } from '../../theme';
 
 export default function TabLayout() {
   const { colors } = useTheme();
@@ -14,10 +15,7 @@ export default function TabLayout() {
           headerShown: false,
           tabBarActiveTintColor: colors.accent,
           tabBarInactiveTintColor: colors.textDim,
-          tabBarStyle: {
-            backgroundColor: colors.surface,
-            borderTopColor: colors.border,
-          },
+          tabBarStyle: tabBarStyle(colors),
           tabBarLabelStyle: { fontSize: 11 },
         }}
       >

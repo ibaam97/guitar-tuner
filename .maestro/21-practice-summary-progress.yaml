@@ -1,0 +1,105 @@
+appId: com.ibrahimayodeji.guitartuner
+name: A finished session is summarised and its progress survives relaunch
+---
+- runFlow: subflows/launch-granted.yaml
+- tapOn:
+    id: tab-practice
+- scrollUntilVisible:
+    element:
+      id: calibration-slider
+    direction: DOWN
+- tapOn:
+    id: calibration-slider
+    point: "62%,50%"
+- assertVisible: "60 ms"
+- scrollUntilVisible:
+    element:
+      id: browse-workouts
+    direction: UP
+- waitForAnimationToEnd
+- tapOn:
+    id: browse-workouts
+- scrollUntilVisible:
+    element:
+      id: workout-speed-builder
+    direction: DOWN
+- tapOn:
+    id: workout-speed-builder
+- scrollUntilVisible:
+    element:
+      id: start-practice
+    direction: DOWN
+- tapOn:
+    id: start-practice
+- tapOn:
+    id: start-session
+- scrollUntilVisible:
+    element:
+      id: tempo-ladder-status
+    direction: DOWN
+    centerElement: true
+- assertVisible:
+    id: tempo-ladder-status
+- assertVisible: "60 BPM"
+- scrollUntilVisible:
+    element:
+      id: e2e-play-drill-sequence
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: e2e-offset
+- eraseText: 10
+- inputText: "60"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: e2e-play-drill-sequence
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: e2e-play-drill-sequence
+- extendedWaitUntil:
+    visible: "Highest clean: 60 BPM"
+    timeout: 60000
+- tapOn: "End practice session"
+- extendedWaitUntil:
+    visible:
+      id: session-summary
+    timeout: 10000
+- assertVisible: "Session complete"
+- assertVisible:
+    id: new-personal-best
+- assertVisible: "60 BPM"
+- assertVisible:
+    id: summary-trend
+- scrollUntilVisible:
+    element:
+      id: summary-done
+    direction: DOWN
+- tapOn:
+    id: summary-done
+- assertVisible:
+    id: practice-week-minutes
+- tapOn:
+    id: tab-progress
+- assertVisible:
+    id: progress-session-count
+    text: "1"
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible:
+      id: listen-status
+      text: ".*Listening"
+    timeout: 20000
+- tapOn:
+    id: tab-progress
+- assertVisible:
+    id: progress-session-count
+    text: "1"
+- scrollUntilVisible:
+    element:
+      id: "best-tempoLadder:.*"
+    direction: DOWN
+- tapOn:
+    id: "best-tempoLadder:.*"

@@ -1,0 +1,100 @@
+{
+  "id": "caged-week-1",
+  "name": "CAGED · Week 1",
+  "category": "caged",
+  "description": "Review the five open shapes that name the CAGED system: C, A, G, E and D.",
+  "reviewed": false,
+  "assumesStandardTuning": true,
+  "blocks": [
+    {
+      "id": "warm-up",
+      "drill": {
+        "type": "timer",
+        "label": "Relaxed warm-up",
+        "durationSeconds": 120
+      }
+    },
+    {
+      "id": "c-shape",
+      "drill": {
+        "type": "chordCheck",
+        "label": "C (C shape)",
+        "chord": "C",
+        "voicing": [null, 3, 2, 0, 1, 0],
+        "durationSeconds": 120
+      },
+      "teachingNote": "Notice where the root sits in each shape; you will move these shapes next week."
+    },
+    {
+      "id": "a-shape",
+      "drill": {
+        "type": "chordCheck",
+        "label": "A (A shape)",
+        "chord": "A",
+        "voicing": [null, 0, 2, 2, 2, 0],
+        "durationSeconds": 120
+      }
+    },
+    {
+      "id": "g-shape",
+      "drill": {
+        "type": "chordCheck",
+        "label": "G (G shape)",
+        "chord": "G",
+        "voicing": [3, 2, 0, 0, 0, 3],
+        "durationSeconds": 120
+      }
+    },
+    {
+      "id": "e-shape",
+      "drill": {
+        "type": "chordCheck",
+        "label": "E (E shape)",
+        "chord": "E",
+        "voicing": [0, 2, 2, 1, 0, 0],
+        "durationSeconds": 120
+      }
+    },
+    {
+      "id": "d-shape",
+      "drill": {
+        "type": "chordCheck",
+        "label": "D (D shape)",
+        "chord": "D",
+        "voicing": [null, null, 0, 2, 3, 2],
+        "durationSeconds": 120
+      }
+    },
+    {
+      "id": "c-to-a",
+      "drill": {
+        "type": "chordChanges",
+        "label": "C to A changes",
+        "chords": ["C", "A"],
+        "durationSeconds": 60,
+        "sets": 3,
+        "restSeconds": 15
+      }
+    },
+    {
+      "id": "g-to-e",
+      "drill": {
+        "type": "chordChanges",
+        "label": "G to E changes",
+        "chords": ["G", "E"],
+        "durationSeconds": 60,
+        "sets": 3,
+        "restSeconds": 15
+      }
+    },
+    {
+      "id": "song",
+      "drill": {
+        "type": "song",
+        "label": "Song practice",
+        "technique": "caged",
+        "durationSeconds": 240
+      }
+    }
+  ]
+}

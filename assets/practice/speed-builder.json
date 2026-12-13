@@ -12,7 +12,7 @@
       "teachingNote": "Play this short A minor pentatonic fragment evenly; prioritize clear notes over speed.",
       "drill": {
         "type": "tempoLadder",
-        "label": "A minor pentatonic fragment",
+        "label": "A minor pentatonic fragment", "root": "A",
         "startBpm": 60,
         "targetBpm": 120,
         "step": 5,

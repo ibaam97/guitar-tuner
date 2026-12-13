@@ -1,0 +1,87 @@
+appId: com.ibrahimayodeji.guitartuner
+name: Ear training scores replies, pauses, and offers unscored note demonstrations
+---
+- runFlow: subflows/launch-granted.yaml
+- tapOn:
+    id: tab-practice
+- scrollUntilVisible:
+    element:
+      id: browse-workouts
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: browse-workouts
+- scrollUntilVisible:
+    element:
+      id: workout-ear-training
+    direction: DOWN
+    centerElement: true
+- assertNotVisible: "MAKE A LITTLE PROGRESS EVERY DAY"
+- tapOn:
+    id: workout-ear-training
+- assertVisible: "MAKE A LITTLE PROGRESS EVERY DAY"
+- assertVisible: "Ear Training"
+- scrollUntilVisible:
+    element:
+      id: start-practice
+    direction: DOWN
+- tapOn:
+    id: start-practice
+- assertVisible: "Listen to the phrase"
+- tapOn:
+    id: start-session
+- scrollUntilVisible:
+    element:
+      id: e2e-play-drill-sequence
+    direction: DOWN
+# The button is the last scroll item; scroll to the end so the footer cannot clip it.
+- scroll
+- waitForAnimationToEnd
+# The feed includes both demonstration and reply slots. Only replies may score.
+- tapOn:
+    id: e2e-play-drill-sequence
+- scrollUntilVisible:
+    element:
+      id: echo-score
+    direction: UP
+    centerElement: true
+- extendedWaitUntil:
+    visible:
+      id: echo-score
+      text: "[1-9][0-9]* hits?( .*)?"
+    timeout: 30000
+- takeScreenshot: ear-training-echo
+- tapOn: ".*Pause"
+- scrollUntilVisible:
+    element:
+      id: practice-timer
+    direction: UP
+    centerElement: true
+- copyTextFrom:
+    id: practice-timer
+- evalScript: ${output.pausedTime = maestro.copiedText}
+- pressKey: Home
+- launchApp:
+    stopApp: false
+- assertVisible: "Paused"
+- assertVisible:
+    id: practice-timer
+    text: ${output.pausedTime}
+- tapOn: ".*Resume"
+- scrollUntilVisible:
+    element:
+      id: sequence-playback-notes
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: sequence-playback-notes
+- assertVisible: "Listen-only demonstration. The microphone is not scored."
+- assertNotVisible:
+    id: echo-score
+- tapOn:
+    id: fretboard-labels-both
+- takeScreenshot: ear-training-notes
+- tapOn: "End practice session"
+- assertVisible: "Session complete"
+- assertNotVisible:
+    id: summary-result-minor-echo

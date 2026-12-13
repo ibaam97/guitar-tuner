@@ -4,8 +4,14 @@ import type {
   DrillSpec,
   FretboardPosition,
   NoteSequenceDrill,
+  PracticeGate,
+  PracticePathTemplate,
   PracticePreset,
+  PathCategory,
+  PathDay,
+  PathWeek,
   SessionBlock,
+  SongDrill,
   StrumPatternDrill,
   TempoLadderDrill,
   TimerDrill,
@@ -42,6 +48,23 @@ function isPosition(value: unknown): value is FretboardPosition {
     && value.fret <= 24;
 }
 
+function isOverlay(value: unknown): boolean {
+  return isRecord(value)
+    && ['caged', 'arpeggio', 'chord'].includes(String(value.kind))
+    && isText(value.label)
+    && Array.isArray(value.notes)
+    && value.notes.length > 0
+    && value.notes.every(isPosition);
+}
+
+function isSong(value: unknown): value is SongDrill {
+  return isRecord(value)
+    && value.type === 'song'
+    && isText(value.label)
+    && isText(value.technique)
+    && isPositiveNumber(value.durationSeconds);
+}
+
 function isNoteSequence(value: unknown): value is NoteSequenceDrill {
   return isRecord(value)
     && value.type === 'noteSequence'
@@ -49,7 +72,10 @@ function isNoteSequence(value: unknown): value is NoteSequenceDrill {
     && Array.isArray(value.notes)
     && value.notes.length > 0
     && value.notes.every(isPosition)
+    && (value.root === undefined || (typeof value.root === 'string' && /^[A-G][#b♯♭]?$/.test(value.root)))
+    && (value.overlay === undefined || isOverlay(value.overlay))
     && typeof value.loop === 'boolean'
+    && (value.playback === undefined || ['click', 'notes', 'echo'].includes(String(value.playback)))
     && ['up', 'down', 'up-and-down'].includes(String(value.direction))
     && ['quarter', 'eighth', 'triplet'].includes(String(value.subdivision));
 }
@@ -79,6 +105,7 @@ function isTempoLadder(value: unknown): value is TempoLadderDrill {
   return isRecord(value)
     && value.type === 'tempoLadder'
     && isText(value.label)
+    && (value.key === undefined || (isText(value.key) && /^[a-z0-9-]+$/.test(value.key)))
     && (isNoteSequence(value.exercise) || isStrumPattern(value.exercise))
     && isPositiveNumber(value.startBpm)
     && isPositiveNumber(value.targetBpm)
@@ -119,6 +146,7 @@ function isChordChanges(value: unknown): value is ChordChangesDrill {
 
 export function isDrillSpec(value: unknown): value is DrillSpec {
   return isTimer(value)
+    || isSong(value)
     || isNoteSequence(value)
     || isTempoLadder(value)
     || isChordCheck(value)
@@ -134,7 +162,8 @@ function isSessionBlock(value: unknown): value is SessionBlock {
     && (value.setCount === undefined
       || (Number.isInteger(value.setCount) && Number(value.setCount) > 0))
     && (value.restSeconds === undefined || isPositiveNumber(value.restSeconds))
-    && (value.teachingNote === undefined || typeof value.teachingNote === 'string');
+    && (value.teachingNote === undefined || typeof value.teachingNote === 'string')
+    && (value.adaptive === undefined || typeof value.adaptive === 'boolean');
 }
 
 export function validatePracticePreset(value: unknown): ValidationResult<PracticePreset> {
@@ -157,4 +186,47 @@ export function validatePracticePreset(value: unknown): ValidationResult<Practic
   return errors.length > 0
     ? { ok: false, errors }
     : { ok: true, value: value as unknown as PracticePreset };
+}
+
+function isPracticeGate(value: unknown): value is PracticeGate {
+  return isRecord(value)
+    && (value.type === 'chordChanges' || value.type === 'tempoLadder')
+    && isText(value.key)
+    && isPositiveNumber(value.minimum);
+}
+
+function isPathDay(value: unknown): value is PathDay {
+  return isRecord(value)
+    && typeof value.day === 'number'
+    && Number.isInteger(value.day)
+    && value.day > 0
+    && isText(value.sessionId);
+}
+
+function isPathWeek(value: unknown): value is PathWeek {
+  return isRecord(value)
+    && typeof value.week === 'number'
+    && Number.isInteger(value.week)
+    && value.week > 0
+    && Array.isArray(value.days)
+    && value.days.length > 0
+    && value.days.every(isPathDay)
+    && (value.gate === undefined || isPracticeGate(value.gate));
+}
+
+export function validatePracticePathTemplate(value: unknown): ValidationResult<PracticePathTemplate> {
+  if (!isRecord(value)) return { ok: false, errors: ['Path must be an object.'] };
+
+  const categories: PathCategory[] = ['general', 'scales', 'caged', 'fingerstyle', 'lead'];
+  const errors: string[] = [];
+  if (!isText(value.id)) errors.push('Path id must be a non-empty string.');
+  if (!isText(value.name)) errors.push('Path name must be a non-empty string.');
+  if (!isText(value.description)) errors.push('Path description must be a non-empty string.');
+  if (!categories.some((category) => category === value.category)) errors.push('Path category is invalid.');
+  if (!Array.isArray(value.weeks) || value.weeks.length === 0 || !value.weeks.every(isPathWeek)) {
+    errors.push('Path weeks must contain valid weeks with at least one session day.');
+  }
+  return errors.length > 0
+    ? { ok: false, errors }
+    : { ok: true, value: value as unknown as PracticePathTemplate };
 }

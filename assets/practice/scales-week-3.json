@@ -1,0 +1,158 @@
+{
+  "id": "scales-week-3",
+  "name": "Scales · Week 3",
+  "category": "scales",
+  "description": "Connect A minor pentatonic shapes 1 and 2 with smooth position shifts.",
+  "reviewed": false,
+  "assumesStandardTuning": true,
+  "blocks": [
+    {
+      "id": "warm-up",
+      "durationSeconds": 180,
+      "drill": {
+        "type": "noteSequence",
+        "label": "A minor pentatonic shape 1",
+        "notes": [
+          {"note":"A","octave":2,"string":6,"fret":5},
+          {"note":"C","octave":3,"string":6,"fret":8},
+          {"note":"D","octave":3,"string":5,"fret":5},
+          {"note":"E","octave":3,"string":5,"fret":7},
+          {"note":"G","octave":3,"string":4,"fret":5},
+          {"note":"A","octave":3,"string":4,"fret":7},
+          {"note":"C","octave":4,"string":3,"fret":5},
+          {"note":"D","octave":4,"string":3,"fret":7},
+          {"note":"E","octave":4,"string":2,"fret":5},
+          {"note":"G","octave":4,"string":2,"fret":8},
+          {"note":"A","octave":4,"string":1,"fret":5},
+          {"note":"C","octave":5,"string":1,"fret":8}
+        ],
+        "root": "A",
+        "loop": true,
+        "direction": "up-and-down",
+        "subdivision": "quarter"
+      }
+    },
+    {
+      "id": "shape-2",
+      "durationSeconds": 240,
+      "drill": {
+        "type": "noteSequence",
+        "label": "A minor pentatonic shape 2",
+        "notes": [
+          {"note":"C","octave":3,"string":6,"fret":8},
+          {"note":"D","octave":3,"string":6,"fret":10},
+          {"note":"E","octave":3,"string":5,"fret":7},
+          {"note":"G","octave":3,"string":5,"fret":10},
+          {"note":"A","octave":3,"string":4,"fret":7},
+          {"note":"C","octave":4,"string":4,"fret":10},
+          {"note":"D","octave":4,"string":3,"fret":7},
+          {"note":"E","octave":4,"string":3,"fret":9},
+          {"note":"G","octave":4,"string":2,"fret":8},
+          {"note":"A","octave":4,"string":2,"fret":10},
+          {"note":"C","octave":5,"string":1,"fret":8},
+          {"note":"D","octave":5,"string":1,"fret":10}
+        ],
+        "root": "A",
+        "loop": true,
+        "direction": "up-and-down",
+        "subdivision": "quarter"
+      },
+      "teachingNote": "Shape 2 starts where shape 1 ends: the C on the eighth fret."
+    },
+    {
+      "id": "low-e-shift",
+      "durationSeconds": 240,
+      "drill": {
+        "type": "noteSequence",
+        "label": "Shift on the low E string",
+        "notes": [
+          {"note":"A","octave":2,"string":6,"fret":5},
+          {"note":"C","octave":3,"string":6,"fret":8},
+          {"note":"D","octave":3,"string":6,"fret":10},
+          {"note":"E","octave":3,"string":5,"fret":7},
+          {"note":"G","octave":3,"string":5,"fret":10},
+          {"note":"A","octave":3,"string":4,"fret":7},
+          {"note":"C","octave":4,"string":4,"fret":10},
+          {"note":"D","octave":4,"string":3,"fret":7},
+          {"note":"E","octave":4,"string":3,"fret":9},
+          {"note":"G","octave":4,"string":2,"fret":8},
+          {"note":"A","octave":4,"string":2,"fret":10},
+          {"note":"C","octave":5,"string":1,"fret":8},
+          {"note":"D","octave":5,"string":1,"fret":10}
+        ],
+        "root": "A",
+        "loop": true,
+        "direction": "up-and-down",
+        "subdivision": "quarter"
+      },
+      "teachingNote": "Slide your first finger from the eighth to the tenth fret and stay in the new position."
+    },
+    {
+      "id": "g-string-shift",
+      "durationSeconds": 420,
+      "drill": {
+        "type": "tempoLadder",
+        "label": "Shift on the G string in eighths",
+        "key": "a-minor-pentatonic-shape-shift-eighths",
+        "startBpm": 60,
+        "targetBpm": 100,
+        "step": 5,
+        "fineStep": 2,
+        "cleanRunsToAdvance": 3,
+        "exercise": {
+          "type": "noteSequence",
+          "label": "Shift on the G string in eighths",
+          "notes": [
+            {"note":"A","octave":2,"string":6,"fret":5},
+            {"note":"C","octave":3,"string":6,"fret":8},
+            {"note":"D","octave":3,"string":5,"fret":5},
+            {"note":"E","octave":3,"string":5,"fret":7},
+            {"note":"G","octave":3,"string":4,"fret":5},
+            {"note":"A","octave":3,"string":4,"fret":7},
+            {"note":"C","octave":4,"string":3,"fret":5},
+            {"note":"D","octave":4,"string":3,"fret":7},
+            {"note":"E","octave":4,"string":3,"fret":9},
+            {"note":"G","octave":4,"string":2,"fret":8},
+            {"note":"A","octave":4,"string":2,"fret":10},
+            {"note":"C","octave":5,"string":1,"fret":8},
+            {"note":"D","octave":5,"string":1,"fret":10}
+          ],
+          "root": "A",
+          "loop": true,
+          "direction": "up-and-down",
+          "subdivision": "eighth"
+        }
+      },
+      "teachingNote": "Shift during the note before the move so the rhythm does not stall."
+    },
+    {
+      "id": "scale-echo",
+      "durationSeconds": 120,
+      "drill": {
+        "type": "noteSequence",
+        "label": "Position-shift listening and echo",
+        "root": "A",
+        "notes": [
+          {"note":"A","octave":2,"string":6,"fret":5},
+          {"note":"C","octave":3,"string":6,"fret":8},
+          {"note":"D","octave":3,"string":6,"fret":10},
+          {"note":"E","octave":3,"string":5,"fret":7}
+        ],
+        "loop": true,
+        "direction": "up",
+        "subdivision": "quarter",
+        "playback": "echo"
+      },
+      "teachingNote": "Listen first, then repeat the phrase while shifting between positions."
+    },
+    {
+      "id": "song",
+      "drill": {
+        "type": "song",
+        "label": "Song practice",
+        "technique": "pentatonic",
+        "durationSeconds": 240
+      }
+    }
+  ]
+}

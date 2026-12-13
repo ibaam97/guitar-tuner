@@ -1,0 +1,178 @@
+{
+  "id": "scales-week-4",
+  "name": "Scales · Week 4",
+  "category": "scales",
+  "description": "Play scale sequences in groups of three and four, then improvise.",
+  "reviewed": false,
+  "assumesStandardTuning": true,
+  "blocks": [
+    {
+      "id": "warm-up",
+      "drill": {
+        "type": "timer",
+        "label": "Finger warm-up",
+        "durationSeconds": 120
+      }
+    },
+    {
+      "id": "groups-of-4",
+      "durationSeconds": 300,
+      "drill": {
+        "type": "noteSequence",
+        "label": "G major in groups of four",
+        "notes": [
+          {"note":"G","octave":2,"string":6,"fret":3},
+          {"note":"A","octave":2,"string":6,"fret":5},
+          {"note":"B","octave":2,"string":5,"fret":2},
+          {"note":"C","octave":3,"string":5,"fret":3},
+          {"note":"A","octave":2,"string":6,"fret":5},
+          {"note":"B","octave":2,"string":5,"fret":2},
+          {"note":"C","octave":3,"string":5,"fret":3},
+          {"note":"D","octave":3,"string":5,"fret":5},
+          {"note":"B","octave":2,"string":5,"fret":2},
+          {"note":"C","octave":3,"string":5,"fret":3},
+          {"note":"D","octave":3,"string":5,"fret":5},
+          {"note":"E","octave":3,"string":4,"fret":2},
+          {"note":"C","octave":3,"string":5,"fret":3},
+          {"note":"D","octave":3,"string":5,"fret":5},
+          {"note":"E","octave":3,"string":4,"fret":2},
+          {"note":"F#","octave":3,"string":4,"fret":4},
+          {"note":"D","octave":3,"string":5,"fret":5},
+          {"note":"E","octave":3,"string":4,"fret":2},
+          {"note":"F#","octave":3,"string":4,"fret":4},
+          {"note":"G","octave":3,"string":4,"fret":5},
+          {"note":"E","octave":3,"string":4,"fret":2},
+          {"note":"F#","octave":3,"string":4,"fret":4},
+          {"note":"G","octave":3,"string":4,"fret":5},
+          {"note":"A","octave":3,"string":3,"fret":2},
+          {"note":"F#","octave":3,"string":4,"fret":4},
+          {"note":"G","octave":3,"string":4,"fret":5},
+          {"note":"A","octave":3,"string":3,"fret":2},
+          {"note":"B","octave":3,"string":3,"fret":4},
+          {"note":"G","octave":3,"string":4,"fret":5},
+          {"note":"A","octave":3,"string":3,"fret":2},
+          {"note":"B","octave":3,"string":3,"fret":4},
+          {"note":"C","octave":4,"string":3,"fret":5},
+          {"note":"A","octave":3,"string":3,"fret":2},
+          {"note":"B","octave":3,"string":3,"fret":4},
+          {"note":"C","octave":4,"string":3,"fret":5},
+          {"note":"D","octave":4,"string":2,"fret":3},
+          {"note":"B","octave":3,"string":3,"fret":4},
+          {"note":"C","octave":4,"string":3,"fret":5},
+          {"note":"D","octave":4,"string":2,"fret":3},
+          {"note":"E","octave":4,"string":2,"fret":5},
+          {"note":"C","octave":4,"string":3,"fret":5},
+          {"note":"D","octave":4,"string":2,"fret":3},
+          {"note":"E","octave":4,"string":2,"fret":5},
+          {"note":"F#","octave":4,"string":1,"fret":2},
+          {"note":"D","octave":4,"string":2,"fret":3},
+          {"note":"E","octave":4,"string":2,"fret":5},
+          {"note":"F#","octave":4,"string":1,"fret":2},
+          {"note":"G","octave":4,"string":1,"fret":3}
+        ],
+        "root": "G",
+        "loop": true,
+        "direction": "up",
+        "subdivision": "quarter"
+      },
+      "teachingNote": "Play four notes, step back three, and repeat up the scale."
+    },
+    {
+      "id": "groups-of-3",
+      "durationSeconds": 480,
+      "drill": {
+        "type": "tempoLadder",
+        "label": "A minor pentatonic in groups of three",
+        "key": "a-minor-pentatonic-groups-of-3",
+        "startBpm": 60,
+        "targetBpm": 100,
+        "step": 5,
+        "fineStep": 2,
+        "cleanRunsToAdvance": 3,
+        "exercise": {
+          "type": "noteSequence",
+          "label": "A minor pentatonic in groups of three",
+          "notes": [
+            {"note":"A","octave":2,"string":6,"fret":5},
+            {"note":"C","octave":3,"string":6,"fret":8},
+            {"note":"D","octave":3,"string":5,"fret":5},
+            {"note":"C","octave":3,"string":6,"fret":8},
+            {"note":"D","octave":3,"string":5,"fret":5},
+            {"note":"E","octave":3,"string":5,"fret":7},
+            {"note":"D","octave":3,"string":5,"fret":5},
+            {"note":"E","octave":3,"string":5,"fret":7},
+            {"note":"G","octave":3,"string":4,"fret":5},
+            {"note":"E","octave":3,"string":5,"fret":7},
+            {"note":"G","octave":3,"string":4,"fret":5},
+            {"note":"A","octave":3,"string":4,"fret":7},
+            {"note":"G","octave":3,"string":4,"fret":5},
+            {"note":"A","octave":3,"string":4,"fret":7},
+            {"note":"C","octave":4,"string":3,"fret":5},
+            {"note":"A","octave":3,"string":4,"fret":7},
+            {"note":"C","octave":4,"string":3,"fret":5},
+            {"note":"D","octave":4,"string":3,"fret":7},
+            {"note":"C","octave":4,"string":3,"fret":5},
+            {"note":"D","octave":4,"string":3,"fret":7},
+            {"note":"E","octave":4,"string":2,"fret":5},
+            {"note":"D","octave":4,"string":3,"fret":7},
+            {"note":"E","octave":4,"string":2,"fret":5},
+            {"note":"G","octave":4,"string":2,"fret":8},
+            {"note":"E","octave":4,"string":2,"fret":5},
+            {"note":"G","octave":4,"string":2,"fret":8},
+            {"note":"A","octave":4,"string":1,"fret":5},
+            {"note":"G","octave":4,"string":2,"fret":8},
+            {"note":"A","octave":4,"string":1,"fret":5},
+            {"note":"C","octave":5,"string":1,"fret":8}
+          ],
+          "root": "A",
+          "loop": true,
+          "direction": "up",
+          "subdivision": "eighth"
+        }
+      },
+      "teachingNote": "Accent the first note of each group so you hear the pattern."
+    },
+    {
+      "id": "improvise",
+      "drill": {
+        "type": "timer",
+        "label": "Improvise in A minor",
+        "durationSeconds": 300
+      },
+      "teachingNote": "Loop an A minor drone or backing track. Play short phrases from shapes 1 and 2 and leave space between them."
+    },
+    {
+      "id": "scale-echo",
+      "durationSeconds": 120,
+      "drill": {
+        "type": "noteSequence",
+        "label": "Four-note sequence echo",
+        "root": "G",
+        "notes": [
+          {"note":"G","octave":2,"string":6,"fret":3},
+          {"note":"A","octave":2,"string":6,"fret":5},
+          {"note":"B","octave":2,"string":5,"fret":2},
+          {"note":"C","octave":3,"string":5,"fret":3},
+          {"note":"A","octave":2,"string":6,"fret":5},
+          {"note":"B","octave":2,"string":5,"fret":2},
+          {"note":"C","octave":3,"string":5,"fret":3},
+          {"note":"D","octave":3,"string":5,"fret":5}
+        ],
+        "loop": true,
+        "direction": "up",
+        "subdivision": "quarter",
+        "playback": "echo"
+      },
+      "teachingNote": "Echo one group of four at a time. Hear how the same shape moves one scale step higher."
+    },
+    {
+      "id": "song",
+      "drill": {
+        "type": "song",
+        "label": "Song practice",
+        "technique": "pentatonic",
+        "durationSeconds": 240
+      }
+    }
+  ]
+}

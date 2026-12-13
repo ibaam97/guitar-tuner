@@ -1,7 +1,11 @@
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Modal, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useThemedStyles } from '../hooks/useTheme';
+import { loadCalibration } from '../practice/calibrationStorage';
+import { exportProgress } from '../practice/progressSchema';
+import { progressSnapshot } from '../state/progressStore';
 import { useSettings } from '../state/settingsStore';
 import { spacing, type Theme, TOUCH } from '../theme';
 import { AppearanceOptions } from './AppearanceOptions';
@@ -13,6 +17,20 @@ export function TunerSettings({ open, onClose }: { open: boolean; onClose: () =>
   const insets = useSafeAreaInsets();
   const a4 = useSettings((state) => state.a4);
   const setA4 = useSettings((state) => state.setA4);
+  const [exportError, setExportError] = useState<string | null>(null);
+
+  const exportPractice = async () => {
+    setExportError(null);
+    try {
+      const calibration = await loadCalibration().catch(() => null);
+      await Share.share({
+        title: 'Guitar practice data',
+        message: exportProgress(progressSnapshot(), { calibration }),
+      });
+    } catch (error) {
+      setExportError(error instanceof Error ? error.message : 'Practice data could not be exported.');
+    }
+  };
   return (
     <Modal visible={open} transparent animationType="slide" onRequestClose={onClose}>
       <View style={[styles.overlay, { paddingTop: insets.top + spacing.lg }]}>
@@ -30,6 +48,19 @@ export function TunerSettings({ open, onClose }: { open: boolean; onClose: () =>
             <Text style={styles.label}>Your preferences</Text>
             <View style={styles.option}><DetectionOptions /></View>
             <View style={styles.option}><AppearanceOptions /></View>
+            <Text style={styles.label}>Practice data</Text>
+            <Pressable
+              testID="export-practice"
+              accessibilityRole="button"
+              onPress={exportPractice}
+              style={styles.exportButton}
+            >
+              <Text style={styles.doneText}>Export practice data (JSON)</Text>
+            </Pressable>
+            <Text style={styles.description}>
+              Includes session logs, personal bests, path progress, your routines and songs, and latency calibration.
+            </Text>
+            {exportError ? <Text style={styles.error} accessibilityRole="alert">{exportError}</Text> : null}
             <Text style={styles.description}>Preferences are saved on this device. Your microphone audio stays on-device.</Text>
           </ScrollView>
         </View>
@@ -50,4 +81,6 @@ const createStyles = ({ colors, radius }: Theme) => StyleSheet.create({
   reference: { padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.surfaceRaised },
   description: { color: colors.textDim, fontSize: 13, lineHeight: 20 },
   option: { flexDirection: 'row' },
+  exportButton: { minHeight: TOUCH, justifyContent: 'center', paddingHorizontal: spacing.md, borderRadius: radius.md, backgroundColor: colors.surfaceRaised },
+  error: { color: colors.far, fontSize: 13 },
 });

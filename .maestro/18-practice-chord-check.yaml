@@ -1,0 +1,55 @@
+appId: com.ibrahimayodeji.guitartuner
+name: First Chords detects an open E chord
+---
+- runFlow: subflows/launch-granted.yaml
+- tapOn:
+    id: tab-practice
+- scrollUntilVisible:
+    element:
+      id: browse-workouts
+    direction: DOWN
+- waitForAnimationToEnd
+- tapOn:
+    id: browse-workouts
+- scrollUntilVisible:
+    element:
+      id: workout-first-chords-week-1
+    direction: DOWN
+- tapOn:
+    id: workout-first-chords-week-1
+- scrollUntilVisible:
+    element:
+      id: start-practice
+    direction: DOWN
+- tapOn:
+    id: start-practice
+- tapOn:
+    id: start-session
+- extendedWaitUntil:
+    visible: "Timer drill"
+    timeout: 10000
+- tapOn: ".*Skip"
+- assertVisible:
+    id: chord-check-drill
+- assertVisible: "E major"
+- scrollUntilVisible:
+    element:
+      id: fretboard-labels-intervals
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: fretboard-labels-intervals
+- assertVisible:
+    id: chord-fretboard-svg
+- scrollUntilVisible:
+    element:
+      id: e2e-play-chord
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: e2e-play-chord
+- extendedWaitUntil:
+    visible:
+      id: chord-check-result
+      text: "Clean chord.*"
+    timeout: 5000

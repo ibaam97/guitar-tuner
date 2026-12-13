@@ -1,0 +1,118 @@
+{
+  "id": "fingerstyle-basics-week-3",
+  "name": "Fingerstyle Basics · Week 3",
+  "category": "fingerstyle",
+  "description": "Simple arpeggio patterns across the strings over open chords.",
+  "reviewed": false,
+  "assumesStandardTuning": true,
+  "blocks": [
+    {
+      "id": "warm-up",
+      "drill": {
+        "type": "timer",
+        "label": "Relax the picking hand",
+        "durationSeconds": 120
+      }
+    },
+    {
+      "id": "c-arpeggio",
+      "durationSeconds": 240,
+      "drill": {
+        "type": "noteSequence",
+        "label": "C arpeggio pattern",
+        "notes": [
+          {"note":"C","octave":3,"string":5,"fret":3},
+          {"note":"G","octave":3,"string":3,"fret":0},
+          {"note":"C","octave":4,"string":2,"fret":1},
+          {"note":"E","octave":4,"string":1,"fret":0},
+          {"note":"C","octave":4,"string":2,"fret":1},
+          {"note":"G","octave":3,"string":3,"fret":0}
+        ],
+        "root": "C",
+        "loop": true,
+        "direction": "up",
+        "subdivision": "quarter"
+      },
+      "teachingNote": "Up through the fingers, then back down. Keep the chord held."
+    },
+    {
+      "id": "g-arpeggio",
+      "durationSeconds": 240,
+      "drill": {
+        "type": "noteSequence",
+        "label": "G arpeggio pattern",
+        "notes": [
+          {"note":"G","octave":2,"string":6,"fret":3},
+          {"note":"G","octave":3,"string":3,"fret":0},
+          {"note":"B","octave":3,"string":2,"fret":0},
+          {"note":"G","octave":4,"string":1,"fret":3},
+          {"note":"B","octave":3,"string":2,"fret":0},
+          {"note":"G","octave":3,"string":3,"fret":0}
+        ],
+        "root": "G",
+        "loop": true,
+        "direction": "up",
+        "subdivision": "quarter"
+      }
+    },
+    {
+      "id": "am-arpeggio",
+      "durationSeconds": 240,
+      "drill": {
+        "type": "noteSequence",
+        "label": "Am arpeggio pattern",
+        "notes": [
+          {"note":"A","octave":2,"string":5,"fret":0},
+          {"note":"A","octave":3,"string":3,"fret":2},
+          {"note":"C","octave":4,"string":2,"fret":1},
+          {"note":"E","octave":4,"string":1,"fret":0},
+          {"note":"C","octave":4,"string":2,"fret":1},
+          {"note":"A","octave":3,"string":3,"fret":2}
+        ],
+        "root": "A",
+        "loop": true,
+        "direction": "up",
+        "subdivision": "quarter"
+      }
+    },
+    {
+      "id": "c-ladder",
+      "durationSeconds": 300,
+      "drill": {
+        "type": "tempoLadder",
+        "label": "C arpeggio pattern in eighths",
+        "key": "c-arpeggio-pattern-eighths",
+        "startBpm": 50,
+        "targetBpm": 90,
+        "step": 5,
+        "fineStep": 2,
+        "cleanRunsToAdvance": 3,
+        "exercise": {
+          "type": "noteSequence",
+          "label": "C arpeggio pattern in eighths",
+          "notes": [
+            {"note":"C","octave":3,"string":5,"fret":3},
+            {"note":"G","octave":3,"string":3,"fret":0},
+            {"note":"C","octave":4,"string":2,"fret":1},
+            {"note":"E","octave":4,"string":1,"fret":0},
+            {"note":"C","octave":4,"string":2,"fret":1},
+            {"note":"G","octave":3,"string":3,"fret":0}
+          ],
+          "root": "C",
+          "loop": true,
+          "direction": "up",
+          "subdivision": "eighth"
+        }
+      }
+    },
+    {
+      "id": "song",
+      "drill": {
+        "type": "song",
+        "label": "Song practice",
+        "technique": "arpeggios",
+        "durationSeconds": 240
+      }
+    }
+  ]
+}

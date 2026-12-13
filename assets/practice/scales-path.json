@@ -1,0 +1,68 @@
+{
+  "id": "scales",
+  "name": "Scales",
+  "category": "scales",
+  "description": "A four-week path from A minor pentatonic and G major to connected shapes, sequences and improvising.",
+  "weeks": [
+    {
+      "week": 1,
+      "days": [
+        {"day":1,"sessionId":"scales-week-1"},
+        {"day":2,"sessionId":"scales-week-1"},
+        {"day":3,"sessionId":"scales-week-1"},
+        {"day":4,"sessionId":"scales-week-1"},
+        {"day":5,"sessionId":"scales-week-1"}
+      ],
+      "gate": {
+        "type": "tempoLadder",
+        "key": "tempoLadder:a-minor-pentatonic-shape-1-eighths",
+        "minimum": 100
+      }
+    },
+    {
+      "week": 2,
+      "days": [
+        {"day":1,"sessionId":"scales-week-2"},
+        {"day":2,"sessionId":"scales-week-2"},
+        {"day":3,"sessionId":"scales-week-2"},
+        {"day":4,"sessionId":"scales-week-2"},
+        {"day":5,"sessionId":"scales-week-2"}
+      ],
+      "gate": {
+        "type": "tempoLadder",
+        "key": "tempoLadder:g-major-2oct-eighths",
+        "minimum": 100
+      }
+    },
+    {
+      "week": 3,
+      "days": [
+        {"day":1,"sessionId":"scales-week-3"},
+        {"day":2,"sessionId":"scales-week-3"},
+        {"day":3,"sessionId":"scales-week-3"},
+        {"day":4,"sessionId":"scales-week-3"},
+        {"day":5,"sessionId":"scales-week-3"}
+      ],
+      "gate": {
+        "type": "tempoLadder",
+        "key": "tempoLadder:a-minor-pentatonic-shape-shift-eighths",
+        "minimum": 100
+      }
+    },
+    {
+      "week": 4,
+      "days": [
+        {"day":1,"sessionId":"scales-week-4"},
+        {"day":2,"sessionId":"scales-week-4"},
+        {"day":3,"sessionId":"scales-week-4"},
+        {"day":4,"sessionId":"scales-week-4"},
+        {"day":5,"sessionId":"scales-week-4"}
+      ],
+      "gate": {
+        "type": "tempoLadder",
+        "key": "tempoLadder:a-minor-pentatonic-groups-of-3",
+        "minimum": 100
+      }
+    }
+  ]
+}

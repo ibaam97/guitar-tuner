@@ -1,0 +1,15 @@
+{
+  "id": "first-chords-week-6",
+  "name": "First Chords · Week 6",
+  "category": "general",
+  "description": "Try an easier F voicing and connect it to C.",
+  "reviewed": false,
+  "assumesStandardTuning": true,
+  "blocks": [
+    { "id": "warm-up", "drill": { "type": "timer", "label": "Relaxed warm-up", "durationSeconds": 180 } },
+    { "id": "f-major", "drill": { "type": "chordCheck", "label": "Easy F major", "chord": "F", "voicing": [null, null, 3, 2, 1, 1], "durationSeconds": 120 }, "teachingNote": "This compact F voicing avoids the full barre. Do not force your hand." },
+    { "id": "changes", "drill": { "type": "chordChanges", "label": "F to C changes", "chords": ["F", "C"], "durationSeconds": 60, "sets": 3, "restSeconds": 15 } },
+    { "id": "strum", "drill": { "type": "strumPattern", "label": "Steady F and C strum", "pattern": ["down", "rest", "down", "up", "rest", "up", "down", "up"], "bpm": 60, "bars": 16 } },
+    { "id": "song", "drill": { "type": "song", "label": "Song practice", "technique": "strumming", "durationSeconds": 660 }, "teachingNote": "Move between F and C only as quickly as you can keep both chords clear." }
+  ]
+}

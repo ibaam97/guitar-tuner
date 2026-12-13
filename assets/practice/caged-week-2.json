@@ -1,0 +1,91 @@
+{
+  "id": "caged-week-2",
+  "name": "CAGED · Week 2",
+  "category": "caged",
+  "description": "Move the five shapes up the neck to play C in five places.",
+  "reviewed": false,
+  "assumesStandardTuning": true,
+  "blocks": [
+    {
+      "id": "warm-up",
+      "drill": {
+        "type": "timer",
+        "label": "Relaxed warm-up",
+        "durationSeconds": 120
+      }
+    },
+    {
+      "id": "c-c-shape",
+      "drill": {
+        "type": "chordCheck",
+        "label": "C (C shape)",
+        "chord": "C",
+        "voicing": [null, 3, 2, 0, 1, 0],
+        "durationSeconds": 120
+      },
+      "teachingNote": "The open C chord: root on the fifth string, third fret."
+    },
+    {
+      "id": "c-a-shape",
+      "drill": {
+        "type": "chordCheck",
+        "label": "C (A shape)",
+        "chord": "C",
+        "voicing": [null, 3, 5, 5, 5, 3],
+        "durationSeconds": 120
+      },
+      "teachingNote": "Barre the third fret; the root is on the fifth string."
+    },
+    {
+      "id": "c-g-shape",
+      "drill": {
+        "type": "chordCheck",
+        "label": "C (G shape)",
+        "chord": "C",
+        "voicing": [8, 7, 5, 5, 5, 8],
+        "durationSeconds": 120
+      },
+      "teachingNote": "A stretch. Drop the sixth string if needed and keep the root on the fourth string."
+    },
+    {
+      "id": "c-e-shape",
+      "drill": {
+        "type": "chordCheck",
+        "label": "C (E shape)",
+        "chord": "C",
+        "voicing": [8, 10, 10, 9, 8, 8],
+        "durationSeconds": 120
+      },
+      "teachingNote": "The barre at the eighth fret puts the root on the sixth string."
+    },
+    {
+      "id": "c-d-shape",
+      "drill": {
+        "type": "chordCheck",
+        "label": "C (D shape)",
+        "chord": "C",
+        "voicing": [null, null, 10, 12, 13, 12],
+        "durationSeconds": 120
+      },
+      "teachingNote": "Top four strings only; the root is on the fourth string, tenth fret."
+    },
+    {
+      "id": "walk-the-neck",
+      "drill": {
+        "type": "timer",
+        "label": "Walk C up the neck",
+        "durationSeconds": 240
+      },
+      "teachingNote": "Play the five C shapes in order, C-A-G-E-D, and listen for the same chord in each place."
+    },
+    {
+      "id": "song",
+      "drill": {
+        "type": "song",
+        "label": "Song practice",
+        "technique": "caged",
+        "durationSeconds": 240
+      }
+    }
+  ]
+}

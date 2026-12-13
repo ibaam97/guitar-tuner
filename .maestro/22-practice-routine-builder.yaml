@@ -1,0 +1,74 @@
+appId: com.ibrahimayodeji.guitartuner
+name: Routine builder creates, edits, duplicates and deletes a routine
+---
+- runFlow: subflows/launch-granted.yaml
+- tapOn:
+    id: tab-practice
+- scrollUntilVisible:
+    element:
+      id: browse-workouts
+    direction: DOWN
+- waitForAnimationToEnd
+- tapOn:
+    id: browse-workouts
+- scrollUntilVisible:
+    element:
+      id: new-routine
+    direction: DOWN
+- tapOn:
+    id: new-routine
+- tapOn:
+    id: routine-name
+- inputText: "Morning changes"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: routine-add-chordChanges
+    direction: DOWN
+- tapOn:
+    id: routine-add-chordChanges
+- scrollUntilVisible:
+    element:
+      id: routine-save
+    direction: DOWN
+- tapOn:
+    id: routine-save
+- scrollUntilVisible:
+    element:
+      id: workout-routine-1
+    direction: DOWN
+- assertVisible: "Morning changes.*"
+- tapOn:
+    id: edit-routine-routine-1
+- assertVisible: "Edit routine"
+- scrollUntilVisible:
+    element:
+      id: routine-duplicate
+    direction: DOWN
+- tapOn:
+    id: routine-duplicate
+- scrollUntilVisible:
+    element:
+      id: workout-routine-2
+    direction: DOWN
+- assertVisible: "Morning changes copy.*"
+- tapOn:
+    id: edit-routine-routine-2
+- scrollUntilVisible:
+    element:
+      id: routine-delete
+    direction: DOWN
+- tapOn:
+    id: routine-delete
+- tapOn: "Delete"
+- scrollUntilVisible:
+    element:
+      id: workout-routine-1
+    direction: DOWN
+- assertNotVisible:
+    id: workout-routine-2
+- assertNotVisible: "MAKE A LITTLE PROGRESS EVERY DAY"
+- tapOn:
+    id: workout-routine-1
+- assertVisible: "MAKE A LITTLE PROGRESS EVERY DAY"
+- assertVisible: "Morning changes"

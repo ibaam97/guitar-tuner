@@ -1,0 +1,58 @@
+{
+  "id": "fingerstyle-basics",
+  "name": "Fingerstyle Basics",
+  "category": "fingerstyle",
+  "description": "A four-week path from thumb-only bass to arpeggio patterns over open chords.",
+  "weeks": [
+    {
+      "week": 1,
+      "days": [
+        {"day":1,"sessionId":"fingerstyle-basics-week-1"},
+        {"day":2,"sessionId":"fingerstyle-basics-week-1"},
+        {"day":3,"sessionId":"fingerstyle-basics-week-1"},
+        {"day":4,"sessionId":"fingerstyle-basics-week-1"},
+        {"day":5,"sessionId":"fingerstyle-basics-week-1"}
+      ]
+    },
+    {
+      "week": 2,
+      "days": [
+        {"day":1,"sessionId":"fingerstyle-basics-week-2"},
+        {"day":2,"sessionId":"fingerstyle-basics-week-2"},
+        {"day":3,"sessionId":"fingerstyle-basics-week-2"},
+        {"day":4,"sessionId":"fingerstyle-basics-week-2"},
+        {"day":5,"sessionId":"fingerstyle-basics-week-2"}
+      ]
+    },
+    {
+      "week": 3,
+      "days": [
+        {"day":1,"sessionId":"fingerstyle-basics-week-3"},
+        {"day":2,"sessionId":"fingerstyle-basics-week-3"},
+        {"day":3,"sessionId":"fingerstyle-basics-week-3"},
+        {"day":4,"sessionId":"fingerstyle-basics-week-3"},
+        {"day":5,"sessionId":"fingerstyle-basics-week-3"}
+      ],
+      "gate": {
+        "type": "tempoLadder",
+        "key": "tempoLadder:c-arpeggio-pattern-eighths",
+        "minimum": 80
+      }
+    },
+    {
+      "week": 4,
+      "days": [
+        {"day":1,"sessionId":"fingerstyle-basics-week-4"},
+        {"day":2,"sessionId":"fingerstyle-basics-week-4"},
+        {"day":3,"sessionId":"fingerstyle-basics-week-4"},
+        {"day":4,"sessionId":"fingerstyle-basics-week-4"},
+        {"day":5,"sessionId":"fingerstyle-basics-week-4"}
+      ],
+      "gate": {
+        "type": "tempoLadder",
+        "key": "tempoLadder:c-am-g-arpeggios-eighths",
+        "minimum": 80
+      }
+    }
+  ]
+}

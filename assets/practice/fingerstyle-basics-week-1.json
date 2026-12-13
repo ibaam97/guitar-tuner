@@ -1,0 +1,64 @@
+{
+  "id": "fingerstyle-basics-week-1",
+  "name": "Fingerstyle Basics · Week 1",
+  "category": "fingerstyle",
+  "description": "Thumb-only bass notes on the low strings.",
+  "reviewed": false,
+  "assumesStandardTuning": true,
+  "blocks": [
+    {
+      "id": "warm-up",
+      "drill": {
+        "type": "timer",
+        "label": "Relax the picking hand",
+        "durationSeconds": 120
+      },
+      "teachingNote": "Rest the hand lightly; the thumb moves from the joint near the wrist."
+    },
+    {
+      "id": "open-bass",
+      "durationSeconds": 300,
+      "drill": {
+        "type": "noteSequence",
+        "label": "Thumb on open bass strings",
+        "notes": [
+          {"note":"E","octave":2,"string":6,"fret":0},
+          {"note":"A","octave":2,"string":5,"fret":0},
+          {"note":"D","octave":3,"string":4,"fret":0}
+        ],
+        "loop": true,
+        "direction": "up-and-down",
+        "subdivision": "quarter"
+      },
+      "teachingNote": "Thumb only. Push through the string toward the next one."
+    },
+    {
+      "id": "root-fifth",
+      "durationSeconds": 300,
+      "drill": {
+        "type": "noteSequence",
+        "label": "Root and fifth bass: Em to Am",
+        "notes": [
+          {"note":"E","octave":2,"string":6,"fret":0},
+          {"note":"B","octave":2,"string":5,"fret":2},
+          {"note":"A","octave":2,"string":5,"fret":0},
+          {"note":"E","octave":3,"string":4,"fret":2}
+        ],
+        "loop": true,
+        "direction": "up",
+        "subdivision": "quarter"
+      },
+      "teachingNote": "Fret Em, then Am, and play only the two bass notes of each."
+    },
+    {
+      "id": "song",
+      "drill": {
+        "type": "song",
+        "label": "Song practice",
+        "technique": "fingerstyle",
+        "durationSeconds": 300
+      },
+      "teachingNote": "Play only the bass notes of a song you know."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+appId: com.ibrahimayodeji.guitartuner
+name: Chord changes count alternating clean chords
+---
+- runFlow: subflows/launch-granted.yaml
+- tapOn:
+    id: tab-practice
+- scrollUntilVisible:
+    element:
+      id: browse-workouts
+    direction: DOWN
+- waitForAnimationToEnd
+- tapOn:
+    id: browse-workouts
+- scrollUntilVisible:
+    element:
+      id: workout-first-chords-week-1
+    direction: DOWN
+- tapOn:
+    id: workout-first-chords-week-1
+- scrollUntilVisible:
+    element:
+      id: start-practice
+    direction: DOWN
+- tapOn:
+    id: start-practice
+- tapOn:
+    id: start-session
+- extendedWaitUntil:
+    visible: "Timer drill"
+    timeout: 10000
+- tapOn: ".*Skip"
+- assertVisible:
+    id: chord-check-drill
+- tapOn: ".*Skip"
+- assertVisible:
+    id: chord-check-drill
+- tapOn: ".*Skip"
+- assertVisible:
+    id: chord-changes-drill
+- scrollUntilVisible:
+    element:
+      id: e2e-play-chord
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: e2e-play-chord
+- extendedWaitUntil:
+    visible:
+      id: chord-match-label
+      text: "Heard E.*"
+    timeout: 5000
+- tapOn:
+    id: e2e-chord
+- eraseText: 60
+- inputText: "82.41,123.47,164.81,196,246.94,329.63"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: e2e-play-chord
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: e2e-play-chord
+- extendedWaitUntil:
+    visible:
+      id: chord-match-label
+      text: "Heard Em.*"
+    timeout: 5000
+- assertVisible:
+    id: chord-change-count
+    text: "1 clean changes.*"

@@ -1,0 +1,45 @@
+appId: com.ibrahimayodeji.guitartuner
+name: Path detail shows weeks, gates and lets the user skip ahead
+---
+- runFlow: subflows/launch-granted.yaml
+- tapOn:
+    id: tab-practice
+- scrollUntilVisible:
+    element:
+      id: path-first-chords
+    direction: DOWN
+- tapOn:
+    id: path-first-chords
+- assertVisible:
+    id: path-detail-first-chords
+- tapOn:
+    id: path-toggle-active
+- assertVisible: ".*Remove from my paths.*"
+- assertVisible:
+    id: path-start-today
+- scrollUntilVisible:
+    element:
+      id: path-skip-2
+    direction: DOWN
+- assertVisible: ".*30 clean changes/min.*"
+- tapOn:
+    id: path-skip-2
+- tapOn: "Unlock"
+- scrollUntilVisible:
+    element:
+      id: path-start-today
+    direction: DOWN
+- assertNotVisible:
+    id: path-skip-2
+- scrollUntilVisible:
+    element:
+      id: path-back
+    direction: UP
+- waitForAnimationToEnd
+- tapOn:
+    id: path-back
+- assertVisible:
+    id: today-path-context
+    text: "First Chords · week 2 · day 1"
+- assertVisible:
+    id: path-first-chords

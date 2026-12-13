@@ -1,0 +1,14 @@
+{
+  "id": "first-chords",
+  "name": "First Chords",
+  "category": "general",
+  "description": "A six-week path through relaxed open chords, clear strums and steady changes.",
+  "weeks": [
+    {"week":1,"days":[{"day":1,"sessionId":"first-chords-week-1"},{"day":2,"sessionId":"first-chords-week-1"},{"day":3,"sessionId":"first-chords-week-1"},{"day":4,"sessionId":"first-chords-week-1"},{"day":5,"sessionId":"first-chords-week-1"}],"gate":{"type":"chordChanges","key":"chordChanges:E-Em","minimum":30}},
+    {"week":2,"days":[{"day":1,"sessionId":"first-chords-week-2"},{"day":2,"sessionId":"first-chords-week-2"},{"day":3,"sessionId":"first-chords-week-2"},{"day":4,"sessionId":"first-chords-week-2"},{"day":5,"sessionId":"first-chords-week-2"}],"gate":{"type":"chordChanges","key":"chordChanges:A-Am","minimum":30}},
+    {"week":3,"days":[{"day":1,"sessionId":"first-chords-week-3"},{"day":2,"sessionId":"first-chords-week-3"},{"day":3,"sessionId":"first-chords-week-3"},{"day":4,"sessionId":"first-chords-week-3"},{"day":5,"sessionId":"first-chords-week-3"}],"gate":{"type":"chordChanges","key":"chordChanges:D-Dm","minimum":30}},
+    {"week":4,"days":[{"day":1,"sessionId":"first-chords-week-4"},{"day":2,"sessionId":"first-chords-week-4"},{"day":3,"sessionId":"first-chords-week-4"},{"day":4,"sessionId":"first-chords-week-4"},{"day":5,"sessionId":"first-chords-week-4"}],"gate":{"type":"chordChanges","key":"chordChanges:G-D","minimum":30}},
+    {"week":5,"days":[{"day":1,"sessionId":"first-chords-week-5"},{"day":2,"sessionId":"first-chords-week-5"},{"day":3,"sessionId":"first-chords-week-5"},{"day":4,"sessionId":"first-chords-week-5"},{"day":5,"sessionId":"first-chords-week-5"}],"gate":{"type":"chordChanges","key":"chordChanges:C-G","minimum":30}},
+    {"week":6,"days":[{"day":1,"sessionId":"first-chords-week-6"},{"day":2,"sessionId":"first-chords-week-6"},{"day":3,"sessionId":"first-chords-week-6"},{"day":4,"sessionId":"first-chords-week-6"},{"day":5,"sessionId":"first-chords-week-6"}],"gate":{"type":"chordChanges","key":"chordChanges:F-C","minimum":30}}
+  ]
+}

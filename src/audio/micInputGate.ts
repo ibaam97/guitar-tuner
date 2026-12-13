@@ -1,13 +1,20 @@
 interface MutedWindow {
   startsAtMs: number;
   endsAtMs: number;
+  owner?: object;
 }
 
 const mutedWindows: MutedWindow[] = [];
 
-export function muteMicWindow(startsAtMs: number, endsAtMs: number): void {
+export function muteMicWindow(startsAtMs: number, endsAtMs: number, owner?: object): void {
   if (!Number.isFinite(startsAtMs) || !Number.isFinite(endsAtMs) || endsAtMs <= startsAtMs) return;
-  mutedWindows.push({ startsAtMs, endsAtMs });
+  mutedWindows.push({ startsAtMs, endsAtMs, owner });
+}
+
+export function clearMicWindows(owner: object): void {
+  for (let index = mutedWindows.length - 1; index >= 0; index -= 1) {
+    if (mutedWindows[index].owner === owner) mutedWindows.splice(index, 1);
+  }
 }
 
 export function isMicWindowMuted(timeMs: number): boolean {

@@ -1,0 +1,16 @@
+{
+  "id": "first-chords-week-1",
+  "name": "First Chords · Week 1",
+  "category": "general",
+  "description": "Build relaxed E and Em shapes, then move between them in time.",
+  "reviewed": false,
+  "assumesStandardTuning": true,
+  "blocks": [
+    { "id": "warm-up", "drill": { "type": "timer", "label": "Relaxed warm-up", "durationSeconds": 180 }, "teachingNote": "Shake out your hands and keep your shoulders relaxed." },
+    { "id": "e-major", "drill": { "type": "chordCheck", "label": "E major", "chord": "E", "voicing": [0, 2, 2, 1, 0, 0], "durationSeconds": 120 }, "teachingNote": "Place each fingertip just behind its fret and strum slowly." },
+    { "id": "e-minor", "drill": { "type": "chordCheck", "label": "E minor", "chord": "Em", "voicing": [0, 2, 2, 0, 0, 0], "durationSeconds": 120 }, "teachingNote": "Keep the open strings ringing clearly." },
+    { "id": "changes", "drill": { "type": "chordChanges", "label": "E to Em changes", "chords": ["E", "Em"], "durationSeconds": 60, "sets": 3, "restSeconds": 15 } },
+    { "id": "strum", "drill": { "type": "strumPattern", "label": "Even down and up strums", "pattern": ["down", "rest", "down", "up", "rest", "up", "down", "up"], "bpm": 60, "bars": 16 }, "teachingNote": "Use a small, relaxed wrist motion; the rests are silent beats." },
+    { "id": "song", "drill": { "type": "song", "label": "Song practice", "technique": "open-chords", "durationSeconds": 600 }, "teachingNote": "Use a song you know, or strum E and Em in an unhurried loop." }
+  ]
+}

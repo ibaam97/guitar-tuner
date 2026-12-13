@@ -1,0 +1,15 @@
+{
+  "id": "first-chords-week-4",
+  "name": "First Chords · Week 4",
+  "category": "general",
+  "description": "Build a steady G shape and practice moving between G and D.",
+  "reviewed": false,
+  "assumesStandardTuning": true,
+  "blocks": [
+    { "id": "warm-up", "drill": { "type": "timer", "label": "Relaxed warm-up", "durationSeconds": 180 } },
+    { "id": "g-major", "drill": { "type": "chordCheck", "label": "G major", "chord": "G", "voicing": [3, 2, 0, 0, 0, 3], "durationSeconds": 120 } },
+    { "id": "changes", "drill": { "type": "chordChanges", "label": "G to D changes", "chords": ["G", "D"], "durationSeconds": 60, "sets": 3, "restSeconds": 15 } },
+    { "id": "strum", "drill": { "type": "strumPattern", "label": "Steady G and D strum", "pattern": ["down", "rest", "down", "up", "rest", "up", "down", "up"], "bpm": 60, "bars": 16 } },
+    { "id": "song", "drill": { "type": "song", "label": "Song practice", "technique": "strumming", "durationSeconds": 660 }, "teachingNote": "Try a simple G–D progression and keep the pulse even." }
+  ]
+}

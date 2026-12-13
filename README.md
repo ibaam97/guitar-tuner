@@ -13,10 +13,18 @@ A guitar tuner for iOS and Android, built with React Native, TypeScript and Expo
   Portrait, thumb-friendly controls and a scrollable layout for smaller screens or larger text.
   Screen stays awake while tuning.
 - Mic stream stops whenever the app leaves the foreground and restarts on return.
-- Tune, Practice and Progress tabs. Practice currently includes a timer, single-note drills,
-  a sample-accurate metronome, timing-offset calibration and two starter workouts.
+- Tune, Practice and Progress tabs. Practice has workout-style sessions, learning paths, a routine
+  builder, songs and progress tracking, with the microphone checking notes, chords and strum timing
+  (see [Practice](#practice)).
 - The tuner remains mounted while switching tabs, so Practice shares the tuner's single
   microphone stream rather than opening a second recorder.
+
+## Privacy
+
+The microphone is used to detect pitch while the app is active. Audio is processed on-device and
+is never recorded or uploaded. Tuning preferences and custom tunings are saved locally on the
+device; no account is required. Practice history, personal bests, routines and your own songs are also
+stored only on the device; Settings → *Export practice data* shares them as JSON.
 
 ## Audio library choice
 
@@ -56,8 +64,19 @@ src/
     stringMatch.ts            Closest string (log distance) + lock
     reading.ts                Combines the above into a display reading; in-tune haptic trigger
   hooks/useTuner.ts           Wires source → ring buffer → detect → smooth → UI; AppState, keep-awake, haptics
-  practice/                   Validated JSON workouts, note matching, calibration and session state machine
+  practice/                   Pure, unit-tested practice logic
+    types.ts, validation.ts   DrillSpec union, session/path templates and load-time validation
+    presets.ts, paths.ts      Bundled JSON workouts and courses from assets/practice/
+    sessionMachine.ts         idle → countdown → active → rest → next block → summary
+    usePracticeSession.ts     Wires the shared mic, metronome, pitch/onset/chord matching and results
+    noteSequence.ts, chords.ts, strumPattern.ts, tempoLadder.ts  Drill scoring
+    progress.ts               Streaks, weekly minutes, personal bests, trends, gates, path state
+    progressSchema.ts         Versioned progress schema, migration and per-record restoration
+    results.ts, drillKeys.ts  Block results and stable drill keys (e.g. chordChanges:G-C)
+    routines.ts, daily.ts     Routine builder model; 10-Minute Daily weakest-drill selection
+    songs.ts, fretboardLabels.ts  Song library and note/interval fretboard labels
   state/settingsStore.ts      zustand + AsyncStorage (versioned custom tunings, selection, A4 and detection settings)
+  state/progressStore.ts      zustand + AsyncStorage (versioned practice logs, bests, paths, routines, songs)
   components/                 Tuner and practice screens, session runner, SVG fretboard, settings and library
   theme.ts, hooks/useTheme.ts  Studio/Stage/Paper palettes, saved light/dark/system appearance
   e2e/E2EPanel.tsx            Test-only frequency controls (compiled in only with EXPO_PUBLIC_E2E=1)
@@ -171,6 +190,63 @@ Pitch detection now accepts 28-1500 Hz to cover low B0, including A4 calibration
 The 4096-sample window and existing guitar responsiveness are unchanged; low-bass tracking is covered by
 MPM octave/range tests at both 44.1 and 48 kHz, though real instrument/microphone performance varies.
 
+## Practice
+
+The Practice tab runs workout-style sessions made of timed blocks. Selecting a built-in workout or a
+custom routine in **Browse workouts** returns you to the top of Practice to review the selected
+session. Each block is one drill:
+
+| Drill | What the microphone checks |
+| --- | --- |
+| Timer | Nothing — stretches, free practice, song work |
+| Note sequence | Each note's pitch (±50 cents, octave errors miss) and timing against the click |
+| Tempo ladder | A note sequence or strum pattern; moves up after clean runs, with "Hold here" |
+| Chord check | Which expected pitch classes rang in one strum ("Check string 2 (B)") |
+| Chord changes | Clean alternations between two chords per minute, with a tap-to-confirm fallback |
+| Strum pattern | Onset timing versus the click: average and spread, missed and extra strums |
+| Song slot | Nothing — suggests songs tagged with the block's technique |
+
+- **Paths** (First Chords, Travis Picking, Scales, CAGED, Lead Basics, Fingerstyle Basics) are weeks of
+  daily sessions. A week can have a gate such as "30 clean G–C changes per minute" or "100 BPM clean";
+  later weeks unlock when it passes, or when you choose *Skip ahead*.
+- **Workouts**: Warm-up Pack, Speed Builder and 10-Minute Daily, whose focus block is replaced by your
+  weakest recent drill relative to its personal best, plus standalone Ear Training.
+- **Practice sound** on note-sequence drills: *Click* keeps the usual metronome, *Notes* plays a
+  listen-only demonstration instead of clicks, and *Echo* plays up to four notes, then lets you repeat
+  them on clicks before moving to the next phrase. All four Scales weeks include an echo block.
+  Guide pitches follow the selected tuning and A4 reference. Only player turns are scored; echo
+  personal bests are separate from click practice. Changing sound mode starts fresh block scoring.
+  You can save the sound choice in a custom routine. Pause, backgrounding and ending cancel playback.
+  On the iOS simulator, cues are visual only and an explicit notice explains that guide audio needs
+  a physical device.
+- **Routine builder**: create, edit, reorder, duplicate and delete your own routines from any drill type, or
+  duplicate any workout as a starting point.
+- **Songs**: public-domain melodies (Ode to Joy, Greensleeves, Amazing Grace and others) are playable as
+  note-sequence drills. Reference songs store only a title, artist and technique tags — no tabs, chords or
+  lyrics. You can add your own songs with an optional link.
+- **Progress**: each session is logged with its per-drill results. The summary compares results with last
+  time, highlights personal bests and charts the main drill's last 7 sessions. The Progress tab shows the
+  streak (days with at least 5 minutes), weekly minutes against your goal and personal-best history.
+- **Fretboard**: notes, intervals or both (the setting is saved); CAGED and arpeggio shapes are drawn as rings
+  over the scale shape.
+
+All built-in content is data in `assets/practice/*.json`, validated when the app loads, so new courses need no
+code. Every preset and bundled song is marked `"reviewed": false` until a guitar teacher has checked it.
+Positions are stored as string + fret and note names follow your selected tuning; workouts that assume
+standard tuning say so.
+
+### Known limitations
+
+- **Headphones are recommended for the metronome.** Clicks are muted from the mic for a short window, but a
+  loud speaker can still bleed into note and strum detection.
+- **Noisy rooms** and other instruments cause false onsets and low chord confidence. Chord drills then fall back
+  to counting strums and asking you to confirm.
+- **Distortion and heavy effects** smear the harmonics that pitch and chord detection rely on; use a clean tone.
+- Chord checks compare only against the expected chord(s), so they are not general chord recognition, and
+  up- versus down-strokes are not distinguished.
+- Timing scores are only as good as the latency calibration; recalibrate after changing audio output.
+- Practice data is local to the device. Export it from Settings before reinstalling the app.
+
 ## Setup
 
 Requirements: macOS with Xcode (iOS), Android Studio + SDK (Android), **Node ≥ 22.13** (Expo SDK 58), CocoaPods.
@@ -265,9 +341,11 @@ explanation, pitch detection continues, and the app remains usable after backgro
 Jest additionally checks that native tone scheduling is still enabled on physical iOS and Android devices.
 
 Practice flows cover tab navigation, the warm-up fretboard and session controls (including background pause),
-the Speed Builder tuning warning and derived note, and manual timing-offset persistence. To run only these
-flows, use `maestro test .maestro/1[4-7]-practice-*.yaml`. Simulator tests do not verify physical microphone
-capture, audible clicks, or speaker-to-mic latency.
+completing a session through to the summary, progress persisting across relaunch, the routine builder,
+the Speed Builder tuning warning and derived note, manual timing-offset persistence, synthetic open-chord
+recognition, alternating chord-change counts, and tempo-ladder advancement. To run only these flows, use
+`maestro test .maestro/*-practice-*.yaml`. Simulator tests do not verify physical microphone capture, audible
+clicks, or speaker-to-mic latency.
 
 ## Troubleshooting
 

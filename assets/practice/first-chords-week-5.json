@@ -1,0 +1,15 @@
+{
+  "id": "first-chords-week-5",
+  "name": "First Chords · Week 5",
+  "category": "general",
+  "description": "Add C and connect it smoothly to the familiar G shape.",
+  "reviewed": false,
+  "assumesStandardTuning": true,
+  "blocks": [
+    { "id": "warm-up", "drill": { "type": "timer", "label": "Relaxed warm-up", "durationSeconds": 180 } },
+    { "id": "c-major", "drill": { "type": "chordCheck", "label": "C major", "chord": "C", "voicing": [null, 3, 2, 0, 1, 0], "durationSeconds": 120 } },
+    { "id": "changes", "drill": { "type": "chordChanges", "label": "C to G changes", "chords": ["C", "G"], "durationSeconds": 60, "sets": 3, "restSeconds": 15 } },
+    { "id": "strum", "drill": { "type": "strumPattern", "label": "Steady C and G strum", "pattern": ["down", "rest", "down", "up", "rest", "up", "down", "up"], "bpm": 60, "bars": 16 } },
+    { "id": "song", "drill": { "type": "song", "label": "Song practice", "technique": "strumming", "durationSeconds": 660 }, "teachingNote": "Try C–G changes in a song or a comfortable four-beat loop." }
+  ]
+}

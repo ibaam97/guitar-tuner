@@ -19,6 +19,7 @@ name: Speed Builder warns about Drop D and uses the selected tuning
     element:
       id: browse-workouts
     direction: DOWN
+- waitForAnimationToEnd
 - tapOn:
     id: browse-workouts
 - scrollUntilVisible:
@@ -30,7 +31,7 @@ name: Speed Builder warns about Drop D and uses the selected tuning
 - scrollUntilVisible:
     element:
       id: start-practice
-    direction: UP
+    direction: DOWN
 - assertVisible: "This workout is designed for Standard tuning. Notes will be derived from your selected tuning."
 - tapOn:
     id: start-practice

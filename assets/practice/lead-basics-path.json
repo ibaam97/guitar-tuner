@@ -1,0 +1,58 @@
+{
+  "id": "lead-basics",
+  "name": "Lead Basics",
+  "category": "lead",
+  "description": "A four-week path from your first scale shapes to short licks and improvising over a loop.",
+  "weeks": [
+    {
+      "week": 1,
+      "days": [
+        {"day":1,"sessionId":"lead-basics-week-1"},
+        {"day":2,"sessionId":"lead-basics-week-1"},
+        {"day":3,"sessionId":"lead-basics-week-1"},
+        {"day":4,"sessionId":"lead-basics-week-1"},
+        {"day":5,"sessionId":"lead-basics-week-1"}
+      ],
+      "gate": {
+        "type": "tempoLadder",
+        "key": "tempoLadder:a-minor-pentatonic-shape-1-eighths",
+        "minimum": 80
+      }
+    },
+    {
+      "week": 2,
+      "days": [
+        {"day":1,"sessionId":"lead-basics-week-2"},
+        {"day":2,"sessionId":"lead-basics-week-2"},
+        {"day":3,"sessionId":"lead-basics-week-2"},
+        {"day":4,"sessionId":"lead-basics-week-2"},
+        {"day":5,"sessionId":"lead-basics-week-2"}
+      ],
+      "gate": {
+        "type": "tempoLadder",
+        "key": "tempoLadder:g-major-1oct-eighths",
+        "minimum": 80
+      }
+    },
+    {
+      "week": 3,
+      "days": [
+        {"day":1,"sessionId":"lead-basics-week-3"},
+        {"day":2,"sessionId":"lead-basics-week-3"},
+        {"day":3,"sessionId":"lead-basics-week-3"},
+        {"day":4,"sessionId":"lead-basics-week-3"},
+        {"day":5,"sessionId":"lead-basics-week-3"}
+      ]
+    },
+    {
+      "week": 4,
+      "days": [
+        {"day":1,"sessionId":"lead-basics-week-4"},
+        {"day":2,"sessionId":"lead-basics-week-4"},
+        {"day":3,"sessionId":"lead-basics-week-4"},
+        {"day":4,"sessionId":"lead-basics-week-4"},
+        {"day":5,"sessionId":"lead-basics-week-4"}
+      ]
+    }
+  ]
+}

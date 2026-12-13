@@ -5,6 +5,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { clampClarity, DEFAULT_MIC_SENSITIVITY, isMicSensitivity, type MicSensitivity } from '../dsp/detectionSettings';
 import { DEFAULT_PITCH_OPTIONS } from '../dsp/pitch';
 import { type CustomTuning, duplicateName, nextCustomId, restoreCustomTunings, type TuningDraft, validateCustomTuning } from '../music/customTunings';
+import { type FretboardLabelMode, isFretboardLabelMode } from '../music/intervals';
 import { A4_DEFAULT, clampA4 } from '../music/notes';
 import { type CustomTuningId, DEFAULT_TUNING_ID, findTuning, TUNINGS, type TuningId } from '../music/tunings';
 import { type AppearanceStyle, type ColorMode, isAppearanceStyle, isColorMode } from '../theme';
@@ -20,6 +21,7 @@ export interface SettingsState {
   clarityThreshold: number;
   appearanceStyle: AppearanceStyle;
   colorMode: ColorMode;
+  fretboardLabels: FretboardLabelMode;
   /** Locked physical string index or null for auto-select. Not persisted. */
   lockedString: number | null;
   setA4: (a4: number) => void;
@@ -29,6 +31,7 @@ export interface SettingsState {
   setClarityThreshold: (clarity: number) => void;
   setAppearanceStyle: (style: AppearanceStyle) => void;
   setColorMode: (mode: ColorMode) => void;
+  setFretboardLabels: (mode: FretboardLabelMode) => void;
   resetDetectionSettings: () => void;
   toggleLock: (index: number) => void;
   clearLock: () => void;
@@ -48,6 +51,7 @@ export const useSettings = create<SettingsState>()(
       clarityThreshold: DEFAULT_PITCH_OPTIONS.clarityThreshold,
       appearanceStyle: 'studio',
       colorMode: 'system',
+      fretboardLabels: 'notes',
       lockedString: null,
       setA4: (a4) => set({ a4: clampA4(Math.round(a4)) }),
       setTuning: (id) => {
@@ -60,6 +64,7 @@ export const useSettings = create<SettingsState>()(
       setClarityThreshold: (clarityThreshold) => set({ clarityThreshold: clampClarity(clarityThreshold) }),
       setAppearanceStyle: (appearanceStyle) => set({ appearanceStyle }),
       setColorMode: (colorMode) => set({ colorMode }),
+      setFretboardLabels: (fretboardLabels) => set({ fretboardLabels }),
       resetDetectionSettings: () => set({
         micSensitivity: DEFAULT_MIC_SENSITIVITY,
         clarityThreshold: DEFAULT_PITCH_OPTIONS.clarityThreshold,
@@ -114,6 +119,7 @@ export const useSettings = create<SettingsState>()(
         clarityThreshold: s.clarityThreshold,
         appearanceStyle: s.appearanceStyle,
         colorMode: s.colorMode,
+        fretboardLabels: s.fretboardLabels,
       }),
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<SettingsState>;
@@ -133,6 +139,7 @@ export const useSettings = create<SettingsState>()(
           customTunings,
           appearanceStyle: isAppearanceStyle(p.appearanceStyle) ? p.appearanceStyle : current.appearanceStyle,
           colorMode: isColorMode(p.colorMode) ? p.colorMode : current.colorMode,
+          fretboardLabels: isFretboardLabelMode(p.fretboardLabels) ? p.fretboardLabels : current.fretboardLabels,
           chromatic: typeof p.chromatic === 'boolean' ? p.chromatic : current.chromatic,
           micSensitivity: isMicSensitivity(p.micSensitivity) ? p.micSensitivity : DEFAULT_MIC_SENSITIVITY,
           clarityThreshold: clampClarity(

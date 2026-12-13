@@ -1,0 +1,83 @@
+{
+  "id": "caged-week-4",
+  "name": "CAGED · Week 4",
+  "category": "caged",
+  "description": "Play a G–C–D progression without leaving the third-to-seventh-fret area.",
+  "reviewed": false,
+  "assumesStandardTuning": true,
+  "blocks": [
+    {
+      "id": "warm-up",
+      "drill": {
+        "type": "timer",
+        "label": "Relaxed warm-up",
+        "durationSeconds": 120
+      }
+    },
+    {
+      "id": "g-e-shape",
+      "drill": {
+        "type": "chordCheck",
+        "label": "G (E shape)",
+        "chord": "G",
+        "voicing": [3, 5, 5, 4, 3, 3],
+        "durationSeconds": 120
+      },
+      "teachingNote": "Barre the third fret; this is the E shape with its root on G."
+    },
+    {
+      "id": "c-a-shape",
+      "drill": {
+        "type": "chordCheck",
+        "label": "C (A shape)",
+        "chord": "C",
+        "voicing": [null, 3, 5, 5, 5, 3],
+        "durationSeconds": 120
+      },
+      "teachingNote": "Same fret as the G barre, moved over one string."
+    },
+    {
+      "id": "d-a-shape",
+      "drill": {
+        "type": "chordCheck",
+        "label": "D (A shape)",
+        "chord": "D",
+        "voicing": [null, 5, 7, 7, 7, 5],
+        "durationSeconds": 120
+      },
+      "teachingNote": "Slide the C shape up two frets."
+    },
+    {
+      "id": "g-to-c",
+      "drill": {
+        "type": "chordChanges",
+        "label": "G to C in one area",
+        "chords": ["G", "C"],
+        "durationSeconds": 60,
+        "sets": 3,
+        "restSeconds": 15
+      },
+      "teachingNote": "Use the barre shapes above, not the open chords."
+    },
+    {
+      "id": "c-to-d",
+      "drill": {
+        "type": "chordChanges",
+        "label": "C to D in one area",
+        "chords": ["C", "D"],
+        "durationSeconds": 60,
+        "sets": 3,
+        "restSeconds": 15
+      }
+    },
+    {
+      "id": "song",
+      "drill": {
+        "type": "song",
+        "label": "Song practice",
+        "technique": "caged",
+        "durationSeconds": 240
+      }
+    }
+  ]
+}

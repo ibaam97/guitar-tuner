@@ -1,0 +1,79 @@
+{
+  "id": "fingerstyle-basics-week-2",
+  "name": "Fingerstyle Basics · Week 2",
+  "category": "fingerstyle",
+  "description": "Add the index, middle and ring fingers to the thumb.",
+  "reviewed": false,
+  "assumesStandardTuning": true,
+  "blocks": [
+    {
+      "id": "warm-up",
+      "durationSeconds": 120,
+      "drill": {
+        "type": "noteSequence",
+        "label": "Thumb on open bass strings",
+        "notes": [
+          {"note":"E","octave":2,"string":6,"fret":0},
+          {"note":"A","octave":2,"string":5,"fret":0},
+          {"note":"D","octave":3,"string":4,"fret":0}
+        ],
+        "loop": true,
+        "direction": "up-and-down",
+        "subdivision": "quarter"
+      }
+    },
+    {
+      "id": "open-pima",
+      "durationSeconds": 300,
+      "drill": {
+        "type": "noteSequence",
+        "label": "Thumb and fingers on open strings",
+        "notes": [
+          {"note":"E","octave":2,"string":6,"fret":0},
+          {"note":"G","octave":3,"string":3,"fret":0},
+          {"note":"B","octave":3,"string":2,"fret":0},
+          {"note":"E","octave":4,"string":1,"fret":0}
+        ],
+        "loop": true,
+        "direction": "up",
+        "subdivision": "quarter"
+      },
+      "teachingNote": "Thumb, index, middle, ring: one finger per string."
+    },
+    {
+      "id": "am-pima",
+      "durationSeconds": 300,
+      "drill": {
+        "type": "noteSequence",
+        "label": "Thumb and fingers over Am",
+        "notes": [
+          {"note":"A","octave":2,"string":5,"fret":0},
+          {"note":"A","octave":3,"string":3,"fret":2},
+          {"note":"C","octave":4,"string":2,"fret":1},
+          {"note":"E","octave":4,"string":1,"fret":0}
+        ],
+        "loop": true,
+        "direction": "up",
+        "subdivision": "quarter"
+      }
+    },
+    {
+      "id": "pinch",
+      "drill": {
+        "type": "timer",
+        "label": "Pinch: thumb and ring together",
+        "durationSeconds": 180
+      },
+      "teachingNote": "Pluck the bass and the high E at the same moment, then let both ring."
+    },
+    {
+      "id": "song",
+      "drill": {
+        "type": "song",
+        "label": "Song practice",
+        "technique": "fingerstyle",
+        "durationSeconds": 300
+      }
+    }
+  ]
+}

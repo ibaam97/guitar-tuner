@@ -1,0 +1,13 @@
+{
+  "id": "10-minute-daily",
+  "name": "10-Minute Daily",
+  "category": "general",
+  "description": "A compact warm-up, focused chord-change practice, and a song slot.",
+  "reviewed": false,
+  "assumesStandardTuning": true,
+  "blocks": [
+    { "id": "warm-up", "drill": { "type": "timer", "label": "Easy warm-up", "durationSeconds": 120 }, "teachingNote": "Start with relaxed hands and a comfortable tempo." },
+    { "id": "focus", "adaptive": true, "drill": { "type": "chordChanges", "label": "Daily focus: G to C", "chords": ["G", "C"], "durationSeconds": 60, "sets": 4, "restSeconds": 15 }, "teachingNote": "G–C changes until you have practice history; then your weakest recent drill takes this slot." },
+    { "id": "song", "drill": { "type": "song", "label": "Song slot", "technique": "open-chords", "durationSeconds": 180 }, "teachingNote": "Use a song you enjoy, or repeat the chord pair with an even strum." }
+  ]
+}

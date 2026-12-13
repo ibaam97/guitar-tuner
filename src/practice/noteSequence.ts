@@ -1,7 +1,28 @@
 import { centsBetween, midiToFrequency, midiToName, midiToOctave, parseNote } from '../music/notes';
 import type { GuitarString, TuningPreset } from '../music/tunings';
 import { getStrings } from '../music/tunings';
-import type { FretboardPosition, NoteSequenceDrill, SequenceDirection } from './types';
+import type { FretboardPosition, NoteSequenceDrill, SequenceDirection, SequencePlayback } from './types';
+
+export interface SequenceCue {
+  index: number;
+  listening: boolean;
+}
+
+/** Echo the same short phrase before moving on, including a shorter final phrase. */
+export function sequenceCue(slot: number, noteCount: number, playback: SequencePlayback): SequenceCue {
+  if (!Number.isInteger(slot) || slot < 0 || !Number.isInteger(noteCount) || noteCount < 1) {
+    throw new Error('Sequence cues need a non-negative slot and at least one note.');
+  }
+  if (playback !== 'echo') return { index: slot % noteCount, listening: playback === 'notes' };
+  const cycleSlot = slot % (2 * noteCount);
+  const phraseStart = Math.floor(cycleSlot / 8) * 4;
+  const phraseSize = Math.min(4, noteCount - phraseStart);
+  const phraseSlot = cycleSlot - phraseStart * 2;
+  return {
+    index: phraseStart + phraseSlot % phraseSize,
+    listening: phraseSlot < phraseSize,
+  };
+}
 
 export interface ResolvedPosition extends FretboardPosition {
   midi: number;

@@ -1,0 +1,214 @@
+{
+  "id": "caged-week-3",
+  "name": "CAGED · Week 3",
+  "category": "caged",
+  "description": "See the C major pentatonic scale around each C chord shape.",
+  "reviewed": false,
+  "assumesStandardTuning": true,
+  "blocks": [
+    {
+      "id": "warm-up",
+      "drill": {
+        "type": "timer",
+        "label": "Relaxed warm-up",
+        "durationSeconds": 120
+      }
+    },
+    {
+      "id": "c-c-scale",
+      "durationSeconds": 210,
+      "drill": {
+        "type": "noteSequence",
+        "label": "C major pentatonic (C shape)",
+        "notes": [
+          {"note":"E","octave":2,"string":6,"fret":0},
+          {"note":"G","octave":2,"string":6,"fret":3},
+          {"note":"A","octave":2,"string":5,"fret":0},
+          {"note":"C","octave":3,"string":5,"fret":3},
+          {"note":"D","octave":3,"string":4,"fret":0},
+          {"note":"E","octave":3,"string":4,"fret":2},
+          {"note":"G","octave":3,"string":3,"fret":0},
+          {"note":"A","octave":3,"string":3,"fret":2},
+          {"note":"C","octave":4,"string":2,"fret":1},
+          {"note":"D","octave":4,"string":2,"fret":3},
+          {"note":"E","octave":4,"string":1,"fret":0},
+          {"note":"G","octave":4,"string":1,"fret":3}
+        ],
+        "root": "C",
+        "overlay": {
+          "kind": "caged",
+          "label": "C shape",
+          "notes": [
+            {"note":"C","octave":3,"string":5,"fret":3},
+            {"note":"E","octave":3,"string":4,"fret":2},
+            {"note":"G","octave":3,"string":3,"fret":0},
+            {"note":"C","octave":4,"string":2,"fret":1},
+            {"note":"E","octave":4,"string":1,"fret":0}
+          ]
+        },
+        "loop": true,
+        "direction": "up-and-down",
+        "subdivision": "quarter"
+      },
+      "teachingNote": "The chord shape is drawn underneath. Aim at its notes as you play the scale."
+    },
+    {
+      "id": "c-a-scale",
+      "durationSeconds": 210,
+      "drill": {
+        "type": "noteSequence",
+        "label": "C major pentatonic (A shape)",
+        "notes": [
+          {"note":"G","octave":2,"string":6,"fret":3},
+          {"note":"A","octave":2,"string":6,"fret":5},
+          {"note":"C","octave":3,"string":5,"fret":3},
+          {"note":"D","octave":3,"string":5,"fret":5},
+          {"note":"E","octave":3,"string":4,"fret":2},
+          {"note":"G","octave":3,"string":4,"fret":5},
+          {"note":"A","octave":3,"string":3,"fret":2},
+          {"note":"C","octave":4,"string":3,"fret":5},
+          {"note":"D","octave":4,"string":2,"fret":3},
+          {"note":"E","octave":4,"string":2,"fret":5},
+          {"note":"G","octave":4,"string":1,"fret":3},
+          {"note":"A","octave":4,"string":1,"fret":5}
+        ],
+        "root": "C",
+        "overlay": {
+          "kind": "caged",
+          "label": "A shape",
+          "notes": [
+            {"note":"C","octave":3,"string":5,"fret":3},
+            {"note":"G","octave":3,"string":4,"fret":5},
+            {"note":"C","octave":4,"string":3,"fret":5},
+            {"note":"E","octave":4,"string":2,"fret":5},
+            {"note":"G","octave":4,"string":1,"fret":3}
+          ]
+        },
+        "loop": true,
+        "direction": "up-and-down",
+        "subdivision": "quarter"
+      }
+    },
+    {
+      "id": "c-g-scale",
+      "durationSeconds": 210,
+      "drill": {
+        "type": "noteSequence",
+        "label": "C major pentatonic (G shape)",
+        "notes": [
+          {"note":"A","octave":2,"string":6,"fret":5},
+          {"note":"C","octave":3,"string":6,"fret":8},
+          {"note":"D","octave":3,"string":5,"fret":5},
+          {"note":"E","octave":3,"string":5,"fret":7},
+          {"note":"G","octave":3,"string":4,"fret":5},
+          {"note":"A","octave":3,"string":4,"fret":7},
+          {"note":"C","octave":4,"string":3,"fret":5},
+          {"note":"D","octave":4,"string":3,"fret":7},
+          {"note":"E","octave":4,"string":2,"fret":5},
+          {"note":"G","octave":4,"string":2,"fret":8},
+          {"note":"A","octave":4,"string":1,"fret":5},
+          {"note":"C","octave":5,"string":1,"fret":8}
+        ],
+        "root": "C",
+        "overlay": {
+          "kind": "caged",
+          "label": "G shape",
+          "notes": [
+            {"note":"C","octave":3,"string":6,"fret":8},
+            {"note":"E","octave":3,"string":5,"fret":7},
+            {"note":"G","octave":3,"string":4,"fret":5},
+            {"note":"C","octave":4,"string":3,"fret":5},
+            {"note":"E","octave":4,"string":2,"fret":5},
+            {"note":"C","octave":5,"string":1,"fret":8}
+          ]
+        },
+        "loop": true,
+        "direction": "up-and-down",
+        "subdivision": "quarter"
+      }
+    },
+    {
+      "id": "c-e-scale",
+      "durationSeconds": 210,
+      "drill": {
+        "type": "noteSequence",
+        "label": "C major pentatonic (E shape)",
+        "notes": [
+          {"note":"C","octave":3,"string":6,"fret":8},
+          {"note":"D","octave":3,"string":6,"fret":10},
+          {"note":"E","octave":3,"string":5,"fret":7},
+          {"note":"G","octave":3,"string":5,"fret":10},
+          {"note":"A","octave":3,"string":4,"fret":7},
+          {"note":"C","octave":4,"string":4,"fret":10},
+          {"note":"D","octave":4,"string":3,"fret":7},
+          {"note":"E","octave":4,"string":3,"fret":9},
+          {"note":"G","octave":4,"string":2,"fret":8},
+          {"note":"A","octave":4,"string":2,"fret":10},
+          {"note":"C","octave":5,"string":1,"fret":8},
+          {"note":"D","octave":5,"string":1,"fret":10}
+        ],
+        "root": "C",
+        "overlay": {
+          "kind": "caged",
+          "label": "E shape",
+          "notes": [
+            {"note":"C","octave":3,"string":6,"fret":8},
+            {"note":"G","octave":3,"string":5,"fret":10},
+            {"note":"C","octave":4,"string":4,"fret":10},
+            {"note":"E","octave":4,"string":3,"fret":9},
+            {"note":"G","octave":4,"string":2,"fret":8},
+            {"note":"C","octave":5,"string":1,"fret":8}
+          ]
+        },
+        "loop": true,
+        "direction": "up-and-down",
+        "subdivision": "quarter"
+      }
+    },
+    {
+      "id": "c-d-scale",
+      "durationSeconds": 210,
+      "drill": {
+        "type": "noteSequence",
+        "label": "C major pentatonic (D shape)",
+        "notes": [
+          {"note":"D","octave":3,"string":6,"fret":10},
+          {"note":"E","octave":3,"string":6,"fret":12},
+          {"note":"G","octave":3,"string":5,"fret":10},
+          {"note":"A","octave":3,"string":5,"fret":12},
+          {"note":"C","octave":4,"string":4,"fret":10},
+          {"note":"D","octave":4,"string":4,"fret":12},
+          {"note":"E","octave":4,"string":3,"fret":9},
+          {"note":"G","octave":4,"string":3,"fret":12},
+          {"note":"A","octave":4,"string":2,"fret":10},
+          {"note":"C","octave":5,"string":2,"fret":13},
+          {"note":"D","octave":5,"string":1,"fret":10},
+          {"note":"E","octave":5,"string":1,"fret":12}
+        ],
+        "root": "C",
+        "overlay": {
+          "kind": "caged",
+          "label": "D shape",
+          "notes": [
+            {"note":"C","octave":4,"string":4,"fret":10},
+            {"note":"G","octave":4,"string":3,"fret":12},
+            {"note":"C","octave":5,"string":2,"fret":13},
+            {"note":"E","octave":5,"string":1,"fret":12}
+          ]
+        },
+        "loop": true,
+        "direction": "up-and-down",
+        "subdivision": "quarter"
+      }
+    },
+    {
+      "id": "song",
+      "drill": {
+        "type": "song",
+        "label": "Song practice",
+        "technique": "caged",
+        "durationSeconds": 240
+      }
+    }
+  ]
+}

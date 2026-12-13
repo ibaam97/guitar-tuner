@@ -1,0 +1,39 @@
+appId: com.ibrahimayodeji.guitartuner
+name: Scale workouts include a playable echo block
+---
+- runFlow: subflows/launch-granted.yaml
+- tapOn:
+    id: tab-practice
+- scrollUntilVisible:
+    element:
+      id: path-scales
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: path-scales
+- tapOn:
+    id: path-start-today
+- tapOn:
+    id: start-session
+- tapOn: ".*Skip"
+- extendedWaitUntil:
+    visible: "A minor pentatonic shape 1"
+    timeout: 5000
+- tapOn: ".*Skip"
+- extendedWaitUntil:
+    visible:
+      id: tempo-ladder-status
+    timeout: 5000
+- tapOn: ".*Skip"
+- extendedWaitUntil:
+    visible: "Pentatonic listening and echo"
+    timeout: 5000
+- scrollUntilVisible:
+    element:
+      id: sequence-playback-echo
+    direction: DOWN
+    centerElement: true
+- assertVisible: "Listen to up to four notes, then repeat them on the clicks. Only your turns are scored."
+- takeScreenshot: scale-echo-block
+- tapOn: "End practice session"
+- assertVisible: "Session complete"

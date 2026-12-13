@@ -1,0 +1,12 @@
+{
+  "id": "travis-picking",
+  "name": "Travis Picking",
+  "category": "fingerstyle",
+  "description": "A four-week progression from thumb-only bass to picking variations and song application.",
+  "weeks": [
+    {"week":1,"days":[{"day":1,"sessionId":"travis-picking-week-1"},{"day":2,"sessionId":"travis-picking-week-1"},{"day":3,"sessionId":"travis-picking-week-1"},{"day":4,"sessionId":"travis-picking-week-1"},{"day":5,"sessionId":"travis-picking-week-1"}]},
+    {"week":2,"days":[{"day":1,"sessionId":"travis-picking-week-2"},{"day":2,"sessionId":"travis-picking-week-2"},{"day":3,"sessionId":"travis-picking-week-2"},{"day":4,"sessionId":"travis-picking-week-2"},{"day":5,"sessionId":"travis-picking-week-2"}]},
+    {"week":3,"days":[{"day":1,"sessionId":"travis-picking-week-3"},{"day":2,"sessionId":"travis-picking-week-3"},{"day":3,"sessionId":"travis-picking-week-3"},{"day":4,"sessionId":"travis-picking-week-3"},{"day":5,"sessionId":"travis-picking-week-3"}]},
+    {"week":4,"days":[{"day":1,"sessionId":"travis-picking-week-4"},{"day":2,"sessionId":"travis-picking-week-4"},{"day":3,"sessionId":"travis-picking-week-4"},{"day":4,"sessionId":"travis-picking-week-4"},{"day":5,"sessionId":"travis-picking-week-4"}]}
+  ]
+}

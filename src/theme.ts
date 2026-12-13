@@ -97,3 +97,7 @@ export function resolveTheme(style: AppearanceStyle, mode: ColorMode, systemMode
 
 /** Minimum touch target for thumb use. */
 export const TOUCH = 48;
+
+export function tabBarStyle(colors: ThemeColors) {
+  return { backgroundColor: colors.surface, borderTopColor: colors.border };
+}

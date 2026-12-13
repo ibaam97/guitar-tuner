@@ -1,0 +1,13 @@
+{
+  "id": "travis-picking-week-2",
+  "name": "Travis Picking · Week 2",
+  "category": "fingerstyle",
+  "description": "Keep the bass pulse steady while adding a light melody note.",
+  "reviewed": false,
+  "assumesStandardTuning": true,
+  "blocks": [
+    { "id": "bass-melody", "durationSeconds": 360, "drill": { "type": "noteSequence", "label": "Bass with melody notes", "notes": [{"note":"E","octave":2,"string":6,"fret":0},{"note":"E","octave":4,"string":1,"fret":0},{"note":"A","octave":2,"string":5,"fret":0},{"note":"G","octave":3,"string":3,"fret":0}], "loop": true, "direction": "up-and-down", "subdivision": "quarter" }, "teachingNote": "The mic checks the bass notes. Add the treble notes gently; they are optional for the pitch check." },
+    { "id": "pattern", "drill": { "type": "timer", "label": "Add a repeating picking pattern", "durationSeconds": 180 }, "teachingNote": "Keep the thumb independent while a finger plucks one treble string at a time." },
+    { "id": "song", "drill": { "type": "song", "label": "Apply the pattern", "technique": "travis-picking", "durationSeconds": 240 } }
+  ]
+}

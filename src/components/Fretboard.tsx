@@ -4,6 +4,8 @@ import Svg, { Circle, G, Line, Rect, Text as SvgText } from 'react-native-svg';
 
 import { useThemedStyles } from '../hooks/useTheme';
 import { spacing, type Theme, TOUCH } from '../theme';
+import { fretFraction } from '../music/fretSpacing';
+import type { FretboardLabelMode } from '../music/intervals';
 import type { FretboardPosition } from '../practice/types';
 
 export type FretboardNoteState = 'upcoming' | 'next' | 'played' | 'missed';
@@ -11,9 +13,11 @@ export type FretboardOverlay = 'scale' | 'chord' | 'caged' | 'arpeggio';
 
 export interface FretboardMarker extends FretboardPosition {
   label?: string;
-  degree?: string;
+  interval?: string;
   root?: boolean;
   state?: FretboardNoteState;
+  /** Drawn as an outline ring, e.g. the chord shape behind a scale shape. */
+  ring?: boolean;
 }
 
 export interface FretboardShape {
@@ -27,7 +31,7 @@ interface FretboardProps {
   shapes: readonly FretboardShape[];
   overlay?: FretboardOverlay;
   leftHanded?: boolean;
-  showDegrees?: boolean;
+  labelMode?: FretboardLabelMode;
   testID?: string;
 }
 
@@ -39,8 +43,7 @@ const TOP_Y = 19;
 const BOTTOM_Y = 137;
 
 function fretX(fret: number, fretCount: number, leftHanded: boolean): number {
-  const fraction = (1 - 2 ** (-fret)) / (1 - 2 ** (-fretCount));
-  const x = NUT_X + (END_X - NUT_X) * fraction;
+  const x = NUT_X + (END_X - NUT_X) * fretFraction(fret, fretCount);
   return leftHanded ? WIDTH - x : x;
 }
 
@@ -55,7 +58,7 @@ export function Fretboard({
   shapes,
   overlay = 'scale',
   leftHanded = false,
-  showDegrees = false,
+  labelMode = 'notes',
   testID,
 }: FretboardProps) {
   const { colors, styles } = useThemedStyles(createStyles);
@@ -67,6 +70,7 @@ export function Fretboard({
     if (marker.state === 'next') return colors.accent;
     if (marker.state === 'played') return colors.inTune;
     if (marker.state === 'missed') return colors.far;
+    if (marker.state === 'upcoming') return colors.surfaceRaised;
     if (overlay === 'chord') return colors.selection;
     if (overlay === 'caged') return colors.close;
     if (overlay === 'arpeggio') return colors.inTune;
@@ -145,26 +149,45 @@ export function Fretboard({
           const x = xForMarker(marker.fret);
           const y = noteY(marker.string, strings);
           const fill = markerColor(marker);
-          const label = showDegrees ? marker.degree ?? marker.label : marker.label;
+          if (marker.ring) {
+            return (
+              <Circle
+                key={`ring-${marker.string}-${marker.fret}-${index}`}
+                cx={x}
+                cy={y}
+                r={12.5}
+                fill="none"
+                stroke={fill}
+                strokeWidth={2.5}
+              />
+            );
+          }
+          const textColor = marker.state === 'next' ? colors.onAccent : colors.text;
+          const interval = marker.interval ?? marker.label;
+          const twoLine = labelMode === 'both' && marker.label && marker.interval;
+          const label = labelMode === 'intervals' ? interval : marker.label;
           return (
-            <G key={`${marker.string}-${marker.fret}-${index}`}>
+            // Keyed by state so the marker remounts; react-native-svg can miss fill-only updates.
+            <G key={`${marker.string}-${marker.fret}-${index}-${marker.state ?? 'none'}`}>
               <Circle
                 cx={x}
                 cy={y}
-                r={marker.root ? 10 : 8}
+                r={twoLine ? 11 : marker.root ? 10 : 8}
                 fill={fill}
                 stroke={marker.root ? colors.text : colors.background}
                 strokeWidth={marker.root ? 2 : 1}
               />
-              {label ? (
-                <SvgText
-                  x={x}
-                  y={y + 3}
-                  fill={marker.state === 'next' ? colors.onAccent : colors.text}
-                  fontSize={8}
-                  fontWeight="bold"
-                  textAnchor="middle"
-                >
+              {twoLine ? (
+                <>
+                  <SvgText x={x} y={y - 1} fill={textColor} fontSize={7} fontWeight="bold" textAnchor="middle">
+                    {marker.label}
+                  </SvgText>
+                  <SvgText x={x} y={y + 7} fill={textColor} fontSize={6.5} textAnchor="middle">
+                    {marker.interval}
+                  </SvgText>
+                </>
+              ) : label ? (
+                <SvgText x={x} y={y + 3} fill={textColor} fontSize={8} fontWeight="bold" textAnchor="middle">
                   {label}
                 </SvgText>
               ) : null}

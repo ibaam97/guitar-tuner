@@ -1,0 +1,143 @@
+{
+  "id": "lead-basics-week-3",
+  "name": "Lead Basics · Week 3",
+  "category": "lead",
+  "description": "Short licks built from A minor pentatonic shape 1.",
+  "reviewed": false,
+  "assumesStandardTuning": true,
+  "blocks": [
+    {
+      "id": "warm-up",
+      "durationSeconds": 180,
+      "drill": {
+        "type": "noteSequence",
+        "label": "A minor pentatonic shape 1",
+        "notes": [
+          {"note":"A","octave":2,"string":6,"fret":5},
+          {"note":"C","octave":3,"string":6,"fret":8},
+          {"note":"D","octave":3,"string":5,"fret":5},
+          {"note":"E","octave":3,"string":5,"fret":7},
+          {"note":"G","octave":3,"string":4,"fret":5},
+          {"note":"A","octave":3,"string":4,"fret":7},
+          {"note":"C","octave":4,"string":3,"fret":5},
+          {"note":"D","octave":4,"string":3,"fret":7},
+          {"note":"E","octave":4,"string":2,"fret":5},
+          {"note":"G","octave":4,"string":2,"fret":8},
+          {"note":"A","octave":4,"string":1,"fret":5},
+          {"note":"C","octave":5,"string":1,"fret":8}
+        ],
+        "root": "A",
+        "loop": true,
+        "direction": "up-and-down",
+        "subdivision": "quarter"
+      }
+    },
+    {
+      "id": "lick-1",
+      "durationSeconds": 180,
+      "drill": {
+        "type": "noteSequence",
+        "label": "Lick 1: falling phrase",
+        "notes": [
+          {"note":"G","octave":4,"string":2,"fret":8},
+          {"note":"E","octave":4,"string":2,"fret":5},
+          {"note":"D","octave":4,"string":3,"fret":7},
+          {"note":"C","octave":4,"string":3,"fret":5},
+          {"note":"A","octave":3,"string":4,"fret":7}
+        ],
+        "root": "A",
+        "loop": true,
+        "direction": "up",
+        "subdivision": "quarter"
+      },
+      "teachingNote": "Land on the A and let it ring."
+    },
+    {
+      "id": "lick-2",
+      "durationSeconds": 180,
+      "drill": {
+        "type": "noteSequence",
+        "label": "Lick 2: turn and resolve",
+        "notes": [
+          {"note":"C","octave":4,"string":3,"fret":5},
+          {"note":"D","octave":4,"string":3,"fret":7},
+          {"note":"E","octave":4,"string":2,"fret":5},
+          {"note":"D","octave":4,"string":3,"fret":7},
+          {"note":"C","octave":4,"string":3,"fret":5},
+          {"note":"A","octave":3,"string":4,"fret":7},
+          {"note":"G","octave":3,"string":4,"fret":5},
+          {"note":"A","octave":3,"string":4,"fret":7}
+        ],
+        "root": "A",
+        "loop": true,
+        "direction": "up",
+        "subdivision": "eighth"
+      },
+      "teachingNote": "Circle around C and D, then settle on A."
+    },
+    {
+      "id": "lick-3",
+      "durationSeconds": 180,
+      "drill": {
+        "type": "noteSequence",
+        "label": "Lick 3: climb to the high root",
+        "notes": [
+          {"note":"A","octave":3,"string":4,"fret":7},
+          {"note":"C","octave":4,"string":3,"fret":5},
+          {"note":"D","octave":4,"string":3,"fret":7},
+          {"note":"E","octave":4,"string":2,"fret":5},
+          {"note":"G","octave":4,"string":2,"fret":8},
+          {"note":"A","octave":4,"string":1,"fret":5},
+          {"note":"G","octave":4,"string":2,"fret":8},
+          {"note":"A","octave":4,"string":1,"fret":5}
+        ],
+        "root": "A",
+        "loop": true,
+        "direction": "up",
+        "subdivision": "eighth"
+      },
+      "teachingNote": "Repeat the last two notes; try a small bend on the G."
+    },
+    {
+      "id": "lick-ladder",
+      "durationSeconds": 300,
+      "drill": {
+        "type": "tempoLadder",
+        "label": "Lick 2 in eighths",
+        "key": "lead-lick-2-eighths",
+        "startBpm": 60,
+        "targetBpm": 100,
+        "step": 5,
+        "fineStep": 2,
+        "cleanRunsToAdvance": 3,
+        "exercise": {
+          "type": "noteSequence",
+          "label": "Lick 2 in eighths",
+          "notes": [
+            {"note":"C","octave":4,"string":3,"fret":5},
+            {"note":"D","octave":4,"string":3,"fret":7},
+            {"note":"E","octave":4,"string":2,"fret":5},
+            {"note":"D","octave":4,"string":3,"fret":7},
+            {"note":"C","octave":4,"string":3,"fret":5},
+            {"note":"A","octave":3,"string":4,"fret":7},
+            {"note":"G","octave":3,"string":4,"fret":5},
+            {"note":"A","octave":3,"string":4,"fret":7}
+          ],
+          "root": "A",
+          "loop": true,
+          "direction": "up",
+          "subdivision": "eighth"
+        }
+      }
+    },
+    {
+      "id": "song",
+      "drill": {
+        "type": "song",
+        "label": "Song practice",
+        "technique": "pentatonic",
+        "durationSeconds": 240
+      }
+    }
+  ]
+}
